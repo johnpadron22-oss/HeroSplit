@@ -4,7 +4,7 @@ Work **one step at a time, in order**, each on its own branch and PR. A step is 
 
 Already shipped: security hardening, 40 character programs (FREE 4 + Pro), muscle map, onboarding quiz, leaderboard, push reminders, polish 1–4.
 
-## Step 1 — Polish Prompt 5
+## Step 1 — Polish Prompt 5 ✅ (top 5 fixes done; deferred items listed in the PR)
 - **Prompt (summary of the owner's text, 2026-12-07):** audit home, split list, split detail, workout log, progress/stats and paywall against 5A 2+1 color, 5B flat backgrounds (one named texture per flat screen), 5C A24 minimalism, 5D staggered motion + distinct loading phases, 5E type pairing + margins/grid, 5F designed stats. Rank by impact, fix **only the top 5**, defer the rest with reasons. Do not change polish 1–4 work, pricing, FREE/PAID tiers or onboarding order; verify them instead. No invented hex values, stats or URLs; no gated installs; no new animation library.
 - **Done when:** the prompt's own VERIFY list passes; phone + desktop screenshots before/after of every changed screen; `npm run check`, `npm test` and `npm run build` pass; polish 1–4 still work.
 
@@ -29,6 +29,7 @@ Go through each item; fix only what fails, one item per commit.
 | 14 | Responsive at 375px, 430px, tablet, desktop | ☐ |
 | 15 | Every PRD edge case behaves as written | ☐ |
 | 16 | 5+ beta testers have used it for a week | ☐ |
+| 17 | **Bug:** onboarding "All-Rounder" saves `all_rounder`, which the `user_profiles_archetype_fmt` check (`^[a-z0-9-]{1,40}$`) rejects, so the profile save fails. Fix = allow `_` in that check (production migration, needs owner yes) | ☐ |
 
 - **Done when:** every row is ticked or has a written reason to skip.
 
