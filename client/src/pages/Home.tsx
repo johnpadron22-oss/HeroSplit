@@ -102,7 +102,7 @@ export default function Home() {
   const avatarInitial = displayName[0]?.toUpperCase() ?? "H";
 
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-8 safe-bottom">
+    <div className="min-h-screen bg-background bg-halftone pb-20 md:pb-8 safe-bottom">
       {/* Detail 3: Command palette — Cmd/Ctrl+K */}
       <CommandMenu
         isPro={isPro}

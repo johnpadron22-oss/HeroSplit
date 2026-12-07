@@ -318,7 +318,7 @@ export default function WorkoutView() {
   if (phase === "preview") {
     return (
       <motion.div
-        className="min-h-screen bg-background flex flex-col"
+        className="min-h-screen bg-background bg-halftone flex flex-col"
         initial={{ opacity: 0, y: shouldReduce ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
@@ -663,7 +663,7 @@ export default function WorkoutView() {
   if (phase === "rest") {
     const pct = restRemaining / restDuration;
     return (
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="min-h-screen bg-background bg-halftone flex flex-col">
         <header className="px-4 h-14 flex items-center justify-between border-b border-white/5 fixed top-0 w-full z-10 bg-background/80 backdrop-blur-sm">
           <div className="font-mono text-sm text-muted-foreground tabular-nums">{formatTime(elapsed)}</div>
           <div className="text-sm font-medium">Rest</div>
@@ -729,7 +729,7 @@ export default function WorkoutView() {
 
   // ── Active Workout ───────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background bg-halftone flex flex-col">
       {/* Header */}
       <header className="px-4 h-14 flex items-center justify-between border-b border-white/5 fixed top-0 w-full z-10 bg-background/80 backdrop-blur-sm">
         <Link href="/">
