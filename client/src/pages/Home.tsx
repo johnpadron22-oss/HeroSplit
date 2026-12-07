@@ -26,6 +26,9 @@ import type { MuscleGroup, MuscleTrainingTier } from "@/lib/muscles";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePrivacyMode, masked } from "@/contexts/privacy-mode";
 
+// One neutral active state for every tab: the accent is reserved for Start / Save / Unlock.
+const TAB_TRIGGER = "rounded-full data-[state=active]:bg-foreground data-[state=active]:text-background font-semibold text-xs";
+
 export default function Home() {
   const [showPaywall, setShowPaywall] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -210,19 +213,19 @@ export default function Home() {
       <main className="max-w-5xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <TabsList className="grid w-full grid-cols-5 max-w-2xl mx-auto p-1 bg-white/5 rounded-full">
-            <TabsTrigger value="browse" className="rounded-full data-[state=active]:bg-hero data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="browse" className={TAB_TRIGGER}>
               Heroes
             </TabsTrigger>
-            <TabsTrigger value="anime" className="rounded-full data-[state=active]:bg-amber-500 data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="anime" className={TAB_TRIGGER}>
               Anime
             </TabsTrigger>
-            <TabsTrigger value="villains" className="rounded-full data-[state=active]:bg-villain data-[state=active]:text-white font-semibold text-xs">
+            <TabsTrigger value="villains" className={TAB_TRIGGER}>
               Villains
             </TabsTrigger>
-            <TabsTrigger value="ranks" className="rounded-full data-[state=active]:bg-yellow-500 data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="ranks" className={TAB_TRIGGER}>
               Ranks
             </TabsTrigger>
-            <TabsTrigger value="progress" className="rounded-full data-[state=active]:bg-white data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="progress" className={TAB_TRIGGER}>
               Progress
             </TabsTrigger>
           </TabsList>
