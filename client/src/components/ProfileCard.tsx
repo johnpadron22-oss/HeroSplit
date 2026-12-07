@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { getRankInfo, getRankProgress, xpToNextRank } from "@/lib/rank";
 import type { UserProfile } from "@/hooks/use-workouts";
 import { usePrivacyMode } from "@/contexts/privacy-mode";
+import { ARCHETYPE_META } from "@/features/onboarding/planGenerator";
 
 interface ProfileCardProps {
   profile: UserProfile;
@@ -11,23 +12,14 @@ interface ProfileCardProps {
   currentStreak: number;
 }
 
-// Map archetype slug → display name + emoji
-const ARCHETYPE_DISPLAY: Record<string, { name: string; emoji: string }> = {
-  // Hero archetypes
-  "dark-vigilante":   { name: "Dark Vigilante", emoji: "🦇" },
-  "super-soldier":    { name: "Super Soldier",  emoji: "🛡️" },
-  "thunder-giant":    { name: "Thunder Giant",  emoji: "🔨" },
-  "armored-genius":   { name: "Armored Genius", emoji: "🤖" },
-  "one-tap-hero":     { name: "One-Tap Hero",   emoji: "✨" },
-  "wall-crawler":     { name: "Wall-Crawler",   emoji: "🕷️" },
-  // Villain archetypes
-  "midnight-predator": { name: "Midnight Predator", emoji: "🐈‍⬛" },
-  "berserker-frame":   { name: "Berserker Frame",   emoji: "🔥" },
-  "void-sorcerer":     { name: "Void Sorcerer",     emoji: "🌀" },
-  "precision-assassin":{ name: "Precision Assassin",emoji: "🗡️" },
-  "pure-discipline":   { name: "Pure Discipline",   emoji: "⚫" },
-  "gamma-juggernaut":  { name: "Gamma Juggernaut",  emoji: "💪" },
-};
+// Archetypes come from the onboarding quiz; anything else (older profiles, or
+// a split slug) is shown as a plain title-cased label.
+function archetypeDisplay(slug: string): { name: string; emoji: string } {
+  const meta = (ARCHETYPE_META as Record<string, { name: string; emoji: string }>)[slug];
+  if (meta) return meta;
+  const name = slug.split(/[-_]/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+  return { name, emoji: "⚡" };
+}
 
 const LEVEL_DISPLAY: Record<string, string> = {
   beginner:     "Novice",
@@ -43,9 +35,7 @@ export function ProfileCard({ profile, totalWorkouts, currentStreak }: ProfileCa
   const remaining  = xpToNextRank(totalXP);
   const isVillain  = profile.path === "villain";
   const { isPrivate } = usePrivacyMode();
-  const archetype  = profile.archetype
-    ? (ARCHETYPE_DISPLAY[profile.archetype] ?? { name: profile.archetype, emoji: "⚡" })
-    : null;
+  const archetype  = profile.archetype ? archetypeDisplay(profile.archetype) : null;
 
   return (
     <motion.div

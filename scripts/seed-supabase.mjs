@@ -1249,23 +1249,15 @@ async function main() {
     );
   }
 
-  // Remove any old generic workouts that no longer belong
-  const oldSlugs = [
-    "foundation-full-body-a", "foundation-full-body-b", "foundation-full-body-c",
-    "blueprint-upper-a", "blueprint-upper-b", "blueprint-lower-a", "blueprint-lower-b",
-    "nemesis-push-strength", "nemesis-pull-strength", "nemesis-legs-strength",
-    "nemesis-upper-hypertrophy", "nemesis-lower-hypertrophy",
-    "one-punch", "wall-crawler-acrobat", "speedforce-sprinter", "thunder-god",
-    "armored-genius", "super-soldier",
-    "gamma-juggernaut", "midnight-predator", "berserker-frame", "void-sorcerer",
-    "precision-assassin", "pure-discipline",
-    "saiyan-warrior", "saiyan-prince", "leaf-taijutsu", "shadow-clone-circuit",
-    "infinite-void", "black-flash-protocol", "three-sword-conditioning",
-    "gear-fourth-pump", "survey-corps-circuit", "thunder-breathing",
-  ];
-
+  // This file is the source of truth: remove any workout not defined above.
+  // Slugs are read from the database so no legacy names live in this repo.
+  const { data: existing, error: listError } = await supabase.from("workouts").select("slug");
+  if (listError) {
+    console.error("❌ Could not list existing workouts:", listError.message);
+    process.exit(1);
+  }
   const currentSlugs = new Set(rows.map(r => r.slug));
-  const toDelete = oldSlugs.filter(s => !currentSlugs.has(s));
+  const toDelete = (existing ?? []).map(r => r.slug).filter(s => !currentSlugs.has(s));
 
   if (toDelete.length > 0) {
     console.log(`\n🗑️  Removing ${toDelete.length} legacy workouts…`);
