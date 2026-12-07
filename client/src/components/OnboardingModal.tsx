@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -170,7 +170,7 @@ interface OnboardingModalProps {
   onComplete: (experienceLevel: ExperienceLevel) => void;
 }
 
-type Step = "promise" | "goal" | "equipment" | "days" | "experience" | "plan" | "paywall";
+type Step = "promise" | "goal" | "equipment" | "days" | "experience" | "building" | "plan" | "paywall";
 
 export function OnboardingModal({ onComplete }: OnboardingModalProps) {
   const [step, setStep]           = useState<Step>("promise");
@@ -179,6 +179,13 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
   const [days, setDays]           = useState<number | null>(null);
   const [experience, setExperience] = useState<ExperienceLevel | null>(null);
   const [saving, setSaving]       = useState(false);
+
+  // Labor illusion: auto-advance from building → plan after 1.5s
+  useEffect(() => {
+    if (step !== "building") return;
+    const t = setTimeout(() => setStep("plan"), 1500);
+    return () => clearTimeout(t);
+  }, [step]);
   const queryClient = useQueryClient();
   const { upgrade, isPending: upgradePending } = useUpgradePro();
 
@@ -234,16 +241,16 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
               <div className="text-6xl">⚡</div>
               <div className="space-y-3">
                 <h2 className="text-3xl font-display font-black tracking-tight leading-tight">
-                  Train like a hero.<br />
-                  <span className="text-muted-foreground">4 days. No gym required.</span>
+                  Build the physique<br />
+                  <span className="text-muted-foreground">you've been putting off.</span>
                 </h2>
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                  We'll build a personalized plan based on your goal, schedule and equipment. Takes 60 seconds.
+                  Answer 4 questions. We build your personalized training plan in 60 seconds.
                 </p>
               </div>
               <Button
                 size="lg"
-                className="w-full h-12 font-bold gap-2 text-base"
+                className="w-full h-12 font-bold gap-2 text-base active:scale-[0.98] transition-transform"
                 onClick={() => setStep("goal")}
               >
                 Build my plan <ChevronRight className="w-4 h-4" />
@@ -332,7 +339,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                   <button
                     key={d.id}
                     onClick={() => { setDays(d.id); setStep("experience"); }}
-                    className="text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all"
+                    className="text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 active:scale-[0.98] transition-all"
                   >
                     <div className="font-bold text-lg">{d.label}</div>
                     <div className="text-xs text-muted-foreground">{d.description}</div>
@@ -365,9 +372,36 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                     emoji={lvl.emoji}
                     label={lvl.label}
                     description={lvl.description}
-                    onClick={() => { setExperience(lvl.id); setStep("plan"); }}
+                    onClick={() => { setExperience(lvl.id); setStep("building"); }}
                   />
                 ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* ── BUILDING ────────────────────────────────────────────────────── */}
+          {step === "building" && (
+            <motion.div
+              key="building"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="p-8 flex flex-col items-center justify-center gap-6 min-h-[280px]"
+            >
+              <div className="relative w-16 h-16">
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-white/10"
+                />
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-t-white border-r-transparent border-b-transparent border-l-transparent"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                />
+                <div className="absolute inset-0 flex items-center justify-center text-2xl">⚡</div>
+              </div>
+              <div className="text-center space-y-1">
+                <p className="text-sm font-semibold">Building your plan…</p>
+                <p className="text-xs text-muted-foreground">Matching programs to your goal and schedule</p>
               </div>
             </motion.div>
           )}
@@ -555,7 +589,7 @@ function OptionButton({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-4 p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all group text-left"
+      className="w-full flex items-center gap-4 p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 active:scale-[0.98] transition-all group text-left"
     >
       <span className="text-3xl">{emoji}</span>
       <div className="flex-1 min-w-0">
