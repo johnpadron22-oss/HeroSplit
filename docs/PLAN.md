@@ -1,0 +1,52 @@
+# HeroSplit — Launch Plan (target: Dec 31, 2026)
+
+Work **one step at a time, in order**, each on its own branch and PR. A step is done only when its "Done when" checks pass. Tick it off here in the same PR.
+
+Already shipped: security hardening, 40 character programs (FREE 4 + Pro), muscle map, onboarding quiz, leaderboard, push reminders, polish 1–4.
+
+## Step 1 — Polish Prompt 5
+- **Prompt (summary of the owner's text, 2026-12-07):** audit home, split list, split detail, workout log, progress/stats and paywall against 5A 2+1 color, 5B flat backgrounds (one named texture per flat screen), 5C A24 minimalism, 5D staggered motion + distinct loading phases, 5E type pairing + margins/grid, 5F designed stats. Rank by impact, fix **only the top 5**, defer the rest with reasons. Do not change polish 1–4 work, pricing, FREE/PAID tiers or onboarding order; verify them instead. No invented hex values, stats or URLs; no gated installs; no new animation library.
+- **Done when:** the prompt's own VERIFY list passes; phone + desktop screenshots before/after of every changed screen; `npm run check`, `npm test` and `npm run build` pass; polish 1–4 still work.
+
+## Step 2 — Pre-launch checklist
+Go through each item; fix only what fails, one item per commit.
+
+| # | Check | Status |
+|---|---|---|
+| 1 | Onboarding works start to finish on a phone | ☐ |
+| 2 | Sign-up / sign-in: magic link and Google, on web and inside the app | ☐ |
+| 3 | Email verification (magic link only signs in verified emails) | ☐ |
+| 4 | Account deletion works end to end | ☐ |
+| 5 | Loading, empty, error and offline states on every screen | ☐ |
+| 6 | Workout in progress survives a lost connection | ☐ |
+| 7 | Data persists across sign-out / sign-in and devices | ☐ |
+| 8 | Payment flow: success, cancel, failed card, cancel subscription | ☐ |
+| 9 | Push notifications: permission prompt, daily reminder arrives | ☐ |
+| 10 | Analytics: know signups, first workout, upgrades | ☐ |
+| 11 | Crash / error reporting in production | ☐ |
+| 12 | Privacy policy and terms current; linked from paywall and sign-up | ☐ |
+| 13 | Accessibility ship-gate in DESIGN.md | ☐ |
+| 14 | Responsive at 375px, 430px, tablet, desktop | ☐ |
+| 15 | Every PRD edge case behaves as written | ☐ |
+| 16 | 5+ beta testers have used it for a week | ☐ |
+
+- **Done when:** every row is ticked or has a written reason to skip.
+
+## Step 3 — Mobile payments decision (on hold)
+Apple and usually Google require in-app purchase for digital subscriptions bought inside the app.
+- **A:** hide upgrade buttons inside the Capacitor app; users subscribe on the web and Pro unlocks on sign-in.
+- **B:** Apple/Google in-app purchase in the app, verified server-side into `user_subscriptions`; Stripe stays for web.
+- **Done when:** the owner picks A or B and it is built and tested.
+
+## Step 4 — App store release (Capacitor)
+Needs the owner's Mac (Xcode) and Android Studio, plus Apple Developer ($99/yr) and Google Play ($25) accounts.
+1. App icon and splash from `branding/` into the iOS and Android projects.
+2. `npm run mobile:build`; run on a real iPhone and Android phone.
+3. Sign-in inside the app: magic link and Google return to the app (deep links / universal links).
+4. Store listings (copy in `docs/aso-seo.md`), screenshots, privacy labels.
+5. TestFlight + Play internal testing with the beta group.
+6. Submit for review only after the owner says yes.
+- **Done when:** both apps are approved and live.
+
+## Parallel review (after Step 2, before Step 4)
+Run at the same time on the finished branch: security review, phone-screenshot QA, cost check. Review only, no building.
