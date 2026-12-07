@@ -518,9 +518,9 @@ export default function Home() {
                   ))}
                 </div>
 
-                {/* Activity chart */}
+                {/* Training calendar */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-6">Workout Activity</h3>
+                  <h3 className="text-lg font-bold mb-2">Training Calendar</h3>
                   <ProgressChart logs={progress?.logs ?? []} />
                 </div>
 
