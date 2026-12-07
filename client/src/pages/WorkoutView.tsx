@@ -387,7 +387,7 @@ export default function WorkoutView() {
               </div>
             )}
             {workout.series && (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-400">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-muted-foreground">
                 {workout.series}
               </div>
             )}
