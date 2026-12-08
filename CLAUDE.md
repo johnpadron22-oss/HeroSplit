@@ -1,6 +1,8 @@
 # HeroSplit — Project Knowledge Base
 
-HeroSplit is a superhero-themed fitness app. Users browse hero and villain workout programs, track progress through workout logs, earn achievements, and unlock Pro features for villain workouts. The app has a comic-book aesthetic with a pack-opening onboarding flow.
+HeroSplit is a comic-book themed workout app: pick a character-inspired split, log every set, earn XP, rank and streaks. FREE 4 splits are free; everything else is Pro. Launch target: Dec 31, 2026.
+
+**Start of every session, read:** `docs/PRD.md` (what it is / is not, edge cases), `docs/AI_RULES.md` (non-negotiables), `docs/PLAN.md` (the one step we're on), `docs/ARCHITECTURE.md` (where code goes) and `docs/DESIGN.md` (locked design rules). Don't ask the owner to restate anything in them.
 
 ## Tech Stack
 
@@ -12,8 +14,9 @@ HeroSplit is a superhero-themed fitness app. Users browse hero and villain worko
 | Animations | Framer Motion |
 | Data | Supabase Postgres, queried from the browser with supabase-js under RLS |
 | Server code | Vercel serverless functions in `api/` (Stripe + account deletion only) |
-| Auth | Supabase Auth (Google OAuth, PKCE) |
+| Auth | Supabase Auth (email magic link + Google, PKCE) |
 | Payments | Stripe Checkout + Billing Portal + webhook |
+| Mobile | Capacitor (`ios/`, `android/`), `npm run mobile:build` |
 
 ## Directory Structure
 
@@ -108,50 +111,20 @@ npm run build        # Production build
 - Use `cn()` from `client/src/lib/utils.ts` for conditional class names
 - Never modify files in `components/ui/` — extend via composition
 
-## Virtual Engineering Team — Slash Commands
+## How We Build (every task)
 
-```
-/plan-ceo-review [idea]   →  CEO writes a product spec
-/design [spec]            →  Designer plans the UI and component structure
-/architect [plan]         →  Architect writes a technical implementation plan
-/build [plan]             →  Engineer implements the feature end-to-end
-/qa [url]                 →  QA runs browser tests and reports bugs
-/ship                     →  Release manager opens the PR and checks deployment
-```
+One step from `docs/PLAN.md` at a time, on its own branch and PR.
 
-Each agent is designed to hand off to the next. Run them in sequence for a full feature cycle.
+1. **Ask first.** If the request is vague or touches something PRD.md doesn't cover, ask (AskUserQuestion) before writing code.
+2. **Goal + verification.** Restate what "done" means: what must work, which flows to test, what must not change. Then: build, test, fix what fails, test again. Only call it done when the checks pass; if blocked, say exactly what is stopping you.
+3. **Build in loops, one change at a time.** Describe → build → test → fix → repeat. Don't move to the next screen until this one passes. Never batch ten edits.
+4. **Check your own work.** After a UI change, open the app with Playwright, screenshot every changed screen at phone (390×844) and desktop (1440×900), fix what the screenshots show, and screenshot again. Then `npm run check`, `npm test`, `npm run build` (and `npm run test:rls` for database changes).
+5. **Restart at 40–50% context.** Start a fresh session with this file, the docs above and the latest commit instead of pushing through a long session that has started to drift.
+6. **Review in parallel, build in sequence.** Steps are built one after another. After a step is built, review subagents may run side by side (security/RLS, screenshot QA), reviewing only, never editing.
+7. **Finish the step.** Tick it in `docs/PLAN.md` in the same PR. Production database changes and app-store submissions need the owner's explicit yes.
 
-## SPARC Methodology — Slash Commands
-
-```
-/sparc [objective]            →  SPARC orchestrator: spec → architect → code → test → ship
-/sparc-architect [spec]       →  System design: DB schema, API contracts, file map
-/sparc-code [plan]            →  Auto-coder: implements from architectural plan
-/sparc-tdd [feature]          →  TDD: writes failing tests, then minimal implementation
-/sparc-debug [bug]            →  Debugger: root-cause analysis and fix
-/sparc-security-review [scope]→  Security audit: OWASP, secrets, auth, RLS
-/sparc-supabase-admin [task]  →  Supabase: migrations, RLS policies, auth config
-/sparc-docs [what]            →  Documentation: API docs, ADRs, onboarding
-/sparc-optimizer [target]     →  Performance: queries, bundle size, renders
-```
-
-SPARC follows: **S**pecification → **P**seudocode → **A**rchitecture → **R**efinement → **C**ompletion
-
-## Agent Definitions
-
-Five specialized agents are defined in `.claude/agents/`:
-- `architect.yaml` — system design, API design, documentation
-- `coder.yaml` — code generation, refactoring, debugging
-- `reviewer.yaml` — code review, quality analysis, best practices
-- `security-architect.yaml` — threat modeling, vulnerability analysis
-- `tester.yaml` — unit testing, integration testing, coverage
-
-## Concurrency Rules (from Ruflo)
-
-- **One message = all related operations.** Batch all independent reads, writes, and tool calls in a single message.
-- **Parallel by default.** Never serialize operations that have no dependencies between them.
-- **No status polling.** After spawning background work, wait for results — don't loop-check.
-- **Files under 500 lines.** Split into focused modules if a file grows larger.
+**Starter prompt for a step:**
+> Work on Step N of docs/PLAN.md. Goal: … Verify by: … (flows to test, screens to screenshot). Don't change: … Fix anything that fails and test again; only mark it complete when the checks pass. If you're blocked, tell me what's stopping you.
 
 ## Behavioral Rules (Always Enforced)
 

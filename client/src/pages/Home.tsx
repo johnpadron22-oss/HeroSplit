@@ -26,6 +26,9 @@ import type { MuscleGroup, MuscleTrainingTier } from "@/lib/muscles";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePrivacyMode, masked } from "@/contexts/privacy-mode";
 
+// One neutral active state for every tab: the accent is reserved for Start / Save / Unlock.
+const TAB_TRIGGER = "rounded-full data-[state=active]:bg-foreground data-[state=active]:text-background font-semibold text-xs";
+
 export default function Home() {
   const [showPaywall, setShowPaywall] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -99,7 +102,7 @@ export default function Home() {
   const avatarInitial = displayName[0]?.toUpperCase() ?? "H";
 
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-8 safe-bottom">
+    <div className="min-h-screen bg-background bg-halftone pb-20 md:pb-8 safe-bottom">
       {/* Detail 3: Command palette — Cmd/Ctrl+K */}
       <CommandMenu
         isPro={isPro}
@@ -210,19 +213,19 @@ export default function Home() {
       <main className="max-w-5xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <TabsList className="grid w-full grid-cols-5 max-w-2xl mx-auto p-1 bg-white/5 rounded-full">
-            <TabsTrigger value="browse" className="rounded-full data-[state=active]:bg-hero data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="browse" className={TAB_TRIGGER}>
               Heroes
             </TabsTrigger>
-            <TabsTrigger value="anime" className="rounded-full data-[state=active]:bg-amber-500 data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="anime" className={TAB_TRIGGER}>
               Anime
             </TabsTrigger>
-            <TabsTrigger value="villains" className="rounded-full data-[state=active]:bg-villain data-[state=active]:text-white font-semibold text-xs">
+            <TabsTrigger value="villains" className={TAB_TRIGGER}>
               Villains
             </TabsTrigger>
-            <TabsTrigger value="ranks" className="rounded-full data-[state=active]:bg-yellow-500 data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="ranks" className={TAB_TRIGGER}>
               Ranks
             </TabsTrigger>
-            <TabsTrigger value="progress" className="rounded-full data-[state=active]:bg-white data-[state=active]:text-black font-semibold text-xs">
+            <TabsTrigger value="progress" className={TAB_TRIGGER}>
               Progress
             </TabsTrigger>
           </TabsList>
@@ -515,9 +518,9 @@ export default function Home() {
                   ))}
                 </div>
 
-                {/* Activity chart */}
+                {/* Training calendar */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-6">Workout Activity</h3>
+                  <h3 className="text-lg font-bold mb-2">Training Calendar</h3>
                   <ProgressChart logs={progress?.logs ?? []} />
                 </div>
 

@@ -1,6 +1,6 @@
 # HeroSplit Design System
 
-> **Lock version 1.0.0** — changes to this file require a design review.  
+> **Lock version 1.1.0** — changes to this file require a design review. 1.1.0 (polish 5): 2+1 color rule, neutral navigation and badges, halftone background, training calendar.  
 > App mood: *Dark-energy comic book. High contrast, electric accents, earned celebration.*
 
 ---
@@ -29,6 +29,12 @@ Never hardcode hex values in component code — always use the token names below
 - `--hero` on `--background`: verified at ~5.2 : 1 ✅
 - `--villain` on `--background`: verified at ~4.8 : 1 ✅
 - Muted foreground on background: 3.1 : 1 (acceptable for decorative/secondary text)
+
+### 2+1 rule (every screen)
+Two base colors set the mood: `--background` (navy) and `--foreground` (cloud white). Exactly **one** accent per screen: `--hero` on free / hero surfaces, `--villain` on Pro surfaces. `--gold` is a state color for XP, streaks and achievements, not a second accent.
+- Navigation is neutral: every active tab uses the same foreground pill (`bg-foreground text-background`), never a per-tab color.
+- Labels and badges that are not the tier (series, equipment) are neutral: `bg-white/5 border-white/10 text-muted-foreground`.
+- To fix a dull screen, use texture, type or spacing — never a second accent.
 
 ### Never use
 - Raw hex values in components (use CSS variables)
@@ -106,6 +112,23 @@ inner_radius ≈ outer_radius − container_padding
 | `rounded-xl` (12px) | `p-3` | `rounded-lg` (8px) |
 
 Never use `rounded-2xl` or larger inside a `rounded-3xl` container. Never use `rounded-xl` inside a `rounded-xl` container.
+
+---
+
+## Backgrounds
+
+Page backgrounds get **one** named treatment, never two stacked. HeroSplit's is **halftone** (comic-book native): `.bg-halftone` on the screen root — a fixed dot screen in `--foreground` at 7% that fades out down the page, painted behind content. Used on Home and the workout preview / active / rest screens.
+- Do not add a page-level gradient as a "fix" for a flat screen.
+- Dialogs (including the paywall, which is intentionally distinct) do not get a background treatment.
+
+---
+
+## Stats & Progress
+
+Design the numbers, don't list them.
+- Training history is the **Training Calendar** (`ProgressChart.tsx`): 12 weeks × 7 days of real logs, one square per day, four shades of the single accent by minutes trained, today outlined, a one-line summary above.
+- Only real data from Supabase, or an empty-state line. Never a placeholder streak, PR or count.
+- Privacy Mode: summary numbers become `•••`, squares show trained / rest only, no legend or minute tooltips.
 
 ---
 
