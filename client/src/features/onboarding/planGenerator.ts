@@ -1,6 +1,6 @@
 import type { OnboardingAnswers, PlanResult, Day, Archetype } from './types';
 
-const ARCHETYPE_META: Record<Archetype, { name: string; emoji: string }> = {
+export const ARCHETYPE_META: Record<Archetype, { name: string; emoji: string }> = {
   powerhouse:   { name: 'Powerhouse',  emoji: '⚡' },
   speedster:    { name: 'Speedster',   emoji: '💨' },
   warrior:      { name: 'Warrior',     emoji: '⚔️' },
