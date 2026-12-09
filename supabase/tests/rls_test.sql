@@ -104,6 +104,8 @@ select pg_temp.expect_error($q$update public.user_profiles set stripe_customer_i
 select pg_temp.expect_error($q$update public.user_profiles set user_id = '22222222-2222-2222-2222-222222222222'$q$, '42501', 'A cannot reassign profile owner');
 select pg_temp.expect_error($q$update public.user_profiles set path = 'wizard'$q$,                  '23514', 'A profile path must be hero/villain');
 select pg_temp.expect_eq($q$with u as (update public.user_profiles set alias = 'Alpha2', path = 'hero' returning 1) select count(*) from u$q$, '1', 'A can update own onboarding fields');
+select pg_temp.expect_eq($q$with u as (update public.user_profiles set archetype = 'all_rounder' returning 1) select count(*) from u$q$, '1', 'onboarding archetype all_rounder saves');
+select pg_temp.expect_error($q$update public.user_profiles set archetype = 'Bad Name!'$q$, '23514', 'malformed archetype still rejected');
 
 select pg_temp.expect_error($q$insert into public.user_subscriptions (user_id, is_pro) values ('11111111-1111-1111-1111-111111111111', true)$q$,
                             '42501', 'A cannot write user_subscriptions (no self-Pro)');
