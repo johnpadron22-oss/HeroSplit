@@ -29,7 +29,7 @@ AS $$
       wl.user_id,
       SUM(wl.xp_earned)::bigint AS xp
     FROM workout_logs wl
-    WHERE wl.date >= CURRENT_DATE - INTERVAL '7 days'
+    WHERE wl.date::date >= CURRENT_DATE - INTERVAL '7 days'
     GROUP BY wl.user_id
   ) weekly ON weekly.user_id = up.user_id
   WHERE (p_path = 'all' OR COALESCE(up.archetype, 'hero') = p_path)

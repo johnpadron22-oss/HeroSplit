@@ -29,7 +29,7 @@ Go through each item; fix only what fails, one item per commit.
 | 14 | Responsive at 375px, 430px, tablet, desktop | ☐ |
 | 15 | Every PRD edge case behaves as written | ☐ |
 | 16 | 5+ beta testers have used it for a week | ☐ |
-| 17 | **Bug:** onboarding "All-Rounder" saves `all_rounder`, which the `user_profiles_archetype_fmt` check (`^[a-z0-9-]{1,40}$`) rejects, so the profile save fails. Fix = allow `_` in that check (production migration, needs owner yes) | ☐ |
+| 17 | **Bug:** onboarding "All-Rounder" saves `all_rounder`, which the `user_profiles_archetype_fmt` check (`^[a-z0-9-]{1,40}$`) rejects, so the profile save fails. Fixed 2026-12-08: migration `20261208000000_archetype_allow_underscore.sql` applied to production | ✅ |
 
 - **Done when:** every row is ticked or has a written reason to skip.
 
