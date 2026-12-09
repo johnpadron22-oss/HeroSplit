@@ -114,7 +114,8 @@ export default function Home() {
       <header className="sticky top-0 z-50 w-full glass-panel border-b border-white/5 safe-top">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="font-display font-black italic tracking-tighter text-xl">
-            <span className="text-hero">HERO</span>
+            <span className="text-foreground">HERO</span>
+            <span className="text-hero">/</span>
             <span className="text-foreground">SPLIT</span>
           </div>
 
@@ -299,23 +300,23 @@ export default function Home() {
           {/* === ANIME WORKOUTS === */}
           <TabsContent value="anime" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-amber-400">Anime Arc</h2>
-              <span className="text-xs font-mono text-amber-400 uppercase tracking-widest border border-amber-500/20 px-2 py-1 rounded bg-amber-500/10">
+              <h2 className="text-2xl font-display text-villain">Anime Arc</h2>
+              <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>
             </div>
 
             {!isPro && (
-              <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-amber-900/40 to-background border border-amber-500/30 flex items-center justify-between gap-4">
+              <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-purple-900/40 to-background border border-purple-500/30 flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-white mb-1">Unlock Anime Mode</h3>
-                  <p className="text-sm text-amber-200/70">
+                  <p className="text-sm text-purple-200/70">
                     10 exclusive anime-inspired programs. Train like the legends.
                   </p>
                 </div>
                 <Button
                   onClick={() => setShowPaywall(true)}
-                  className="bg-amber-500 text-black hover:bg-amber-400 font-bold"
+                  className="bg-purple-600 hover:bg-purple-500 text-white font-bold"
                 >
                   Unlock
                 </Button>
