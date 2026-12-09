@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
-import { AlertTriangle, ArrowRight, Activity, Clock, Lock } from "lucide-react";
+import { AlertTriangle, ArrowRight, Activity, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
@@ -72,11 +72,10 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
             {workout.difficulty}
           </div>
           {workout.equipment && (
-            <div className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-white/5 text-muted-foreground border border-white/10">
+            <div className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-white/5 text-muted-foreground border border-white/10 max-w-[90px] truncate">
               {workout.equipment}
             </div>
           )}
-          {isLocked && <Lock className="w-4 h-4 text-muted-foreground ml-auto" />}
         </div>
 
         {/* Title */}
@@ -92,11 +91,9 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
 
         {/* Beginner warning */}
         {showWarning && (
-          <div className="flex items-start gap-2 mb-4 p-3 rounded-xl bg-yellow-500/10 border border-yellow-500/20">
-            <AlertTriangle className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
-            <p className="text-xs text-yellow-300/80 leading-snug">
-              This workout is designed for experienced lifters. Consider starting with an Intermediate difficulty workout first.
-            </p>
+          <div className="flex items-center gap-1.5 mb-4 text-xs text-muted-foreground">
+            <AlertTriangle className="w-3 h-3 shrink-0 text-yellow-500/60" />
+            <span>Advanced difficulty — consider starting with Intermediate.</span>
           </div>
         )}
 

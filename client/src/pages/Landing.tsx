@@ -118,7 +118,7 @@ function AppMockup() {
         {/* App header */}
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
           <div className="text-sm font-display font-black italic tracking-tighter">
-            <span className="text-cyan-400">HERO</span><span className="text-white">SPLIT</span>
+            <span className="text-white">HERO</span><span className="text-cyan-400">/</span><span className="text-white">SPLIT</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
@@ -221,7 +221,8 @@ export default function Landing() {
       <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="text-xl font-display font-black tracking-tighter italic">
-            <span className="text-hero">HERO</span>
+            <span className="text-foreground">HERO</span>
+            <span className="text-hero">/</span>
             <span className="text-foreground">SPLIT</span>
           </div>
           <div className="flex items-center gap-3">
@@ -330,30 +331,27 @@ export default function Landing() {
                 step: "01",
                 title: "Choose Your Path",
                 desc: "Sign up with your email in seconds. Pick Hero or Villain. Choose your archetype — Dark Vigilante, Thunder Giant, Void Sorcerer, and more.",
-                // Gym floor / equipment — establishes the setting
                 image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop",
-                borderColor: "#22d3ee",
-                effectBgColor: "#22d3ee",
-                hoverTextColor: "#09090b",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
+                hoverTextColor: "#f5f5f5",
               },
               {
                 step: "02",
                 title: "Train & Earn XP",
                 desc: "Log real weights, reps, and sets. Every completed set earns XP. Watch your rank climb from F to D to C to B to A to S to SS to SSS.",
-                // Person lifting / intense training
                 image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&auto=format&fit=crop",
-                borderColor: "#fbbf24",
-                effectBgColor: "#fbbf24",
-                hoverTextColor: "#09090b",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
+                hoverTextColor: "#f5f5f5",
               },
               {
                 step: "03",
                 title: "Level Up & Loot",
                 desc: "Finish a workout and get a loot drop — Common, Rare, Epic, or Legendary. Build your streak. Progress through Foundation, Blueprint, Nemesis.",
-                // Athletic achievement / celebration
                 image: "https://images.unsplash.com/photo-1549476464-37392f717541?w=600&auto=format&fit=crop",
-                borderColor: "#a855f7",
-                effectBgColor: "#a855f7",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
                 hoverTextColor: "#f5f5f5",
               },
             ].map((item, i) => (
@@ -699,7 +697,8 @@ export default function Landing() {
       <footer className="border-t border-white/5 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-sm font-display font-black italic">
-            <span className="text-hero">HERO</span>
+            <span className="text-foreground">HERO</span>
+            <span className="text-hero">/</span>
             <span className="text-foreground">SPLIT</span>
           </div>
           <p className="text-xs text-muted-foreground">© 2026 HeroSplit. Built for those who train.</p>
