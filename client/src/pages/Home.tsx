@@ -17,6 +17,7 @@ import { Loader2, Flame, Trophy, Dumbbell, LogOut, TrendingUp, ChevronDown, Chev
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 import { supabase } from "@/lib/supabase";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -113,11 +114,7 @@ export default function Home() {
       {/* Header — Detail 14: safe-top handles notch clearance; h-16 + padding = comfortable hit area */}
       <header className="sticky top-0 z-50 w-full glass-panel border-b border-white/5 safe-top">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="font-display font-black italic tracking-tighter text-xl">
-            <span className="text-foreground">HERO</span>
-            <span className="text-hero">/</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={22} />
 
           <div className="flex items-center gap-2">
             {/* Detail 3: Cmd+K search shortcut hint */}

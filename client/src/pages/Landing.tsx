@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Zap, TrendingUp, Flame, Trophy, Lock, ChevronDown, X, Mail } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 
 function MagicLinkModal({ onClose }: { onClose: () => void }) {
   const { sendMagicLink } = useAuth();
@@ -117,8 +118,8 @@ function AppMockup() {
 
         {/* App header */}
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
-          <div className="text-sm font-display font-black italic tracking-tighter">
-            <span className="text-white">HERO</span><span className="text-cyan-400">/</span><span className="text-white">SPLIT</span>
+          <div>
+            <HeroSplitWordmark height={14} />
           </div>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
@@ -220,11 +221,7 @@ export default function Landing() {
       ══════════════════════════════════════════════ */}
       <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="text-xl font-display font-black tracking-tighter italic">
-            <span className="text-foreground">HERO</span>
-            <span className="text-hero">/</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={22} />
           <div className="flex items-center gap-3">
             <a href="#pricing" className="hidden md:block text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
             <Button
@@ -696,11 +693,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-sm font-display font-black italic">
-            <span className="text-foreground">HERO</span>
-            <span className="text-hero">/</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={16} />
           <p className="text-xs text-muted-foreground">© 2026 HeroSplit. Built for those who train.</p>
           <div className="flex gap-4 text-xs text-muted-foreground">
             <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>
