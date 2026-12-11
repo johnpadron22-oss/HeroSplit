@@ -7,21 +7,23 @@ type Variant = "hero" | "villain";
 
 function getStatusColors(variant: Variant = "hero"): Record<MuscleStatus | "none", string> {
   const primary = variant === "villain"
-    ? "rgba(168,85,247,0.85)"
-    : "rgba(6,182,212,0.85)";
+    ? "hsl(var(--villain) / 0.85)"
+    : "hsl(var(--hero) / 0.85)";
   return {
     primary,
-    secondary: "rgba(245,158,11,0.7)",
-    inactive:  "rgba(0,0,0,0)",
-    none:      "rgba(0,0,0,0)",
+    secondary: "hsl(var(--gold) / 0.7)",
+    inactive:  "transparent",
+    none:      "transparent",
   };
 }
 
+// gold maps to the --gold token; bronze/wood are a medal ladder with no DESIGN
+// token (see polish-audit deferred notes) and stay as literal tints.
 const TIER_COLORS: Record<MuscleTrainingTier, string> = {
-  gold:      "rgba(245,158,11,0.85)",
+  gold:      "hsl(var(--gold) / 0.85)",
   bronze:    "rgba(194,98,45,0.85)",
   wood:      "rgba(113,63,18,0.85)",
-  untrained: "rgba(0,0,0,0)",
+  untrained: "transparent",
 };
 
 type MuscleColorMap = Partial<Record<string, string>>;
@@ -56,9 +58,11 @@ function buildColorMap(
 }
 
 function col(colors: MuscleColorMap, muscle: string): string {
-  return colors[muscle] ?? "rgba(0,0,0,0)";
+  return colors[muscle] ?? "transparent";
 }
 
+// Structural grays of the imported anatomical figure (not brand accents); kept
+// literal to preserve the figure's lightness against --card. See audit deferred notes.
 const BODY_FILL   = "#1e293b";
 const BODY_STROKE = "#475569";
 

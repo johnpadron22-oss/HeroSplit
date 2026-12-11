@@ -17,6 +17,7 @@ import { Loader2, Flame, Trophy, Dumbbell, LogOut, TrendingUp, ChevronDown, Chev
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 import { supabase } from "@/lib/supabase";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -113,10 +114,7 @@ export default function Home() {
       {/* Header — Detail 14: safe-top handles notch clearance; h-16 + padding = comfortable hit area */}
       <header className="sticky top-0 z-50 w-full glass-panel border-b border-white/5 safe-top">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="font-display font-black italic tracking-tighter text-xl">
-            <span className="text-hero">HERO</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={22} />
 
           <div className="flex items-center gap-2">
             {/* Detail 3: Cmd+K search shortcut hint */}
@@ -232,8 +230,11 @@ export default function Home() {
 
           {/* === HERO WORKOUTS === */}
           <TabsContent value="browse" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-hero">Hero Workouts</h2>
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-hero mb-1.5">Choose your arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Hero Workouts</h2>
+              </div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest border border-cyan-500/20 px-2 py-1 rounded bg-cyan-500/10">
                 4 Free + Pro
               </span>
@@ -298,24 +299,27 @@ export default function Home() {
 
           {/* === ANIME WORKOUTS === */}
           <TabsContent value="anime" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-amber-400">Anime Arc</h2>
-              <span className="text-xs font-mono text-amber-400 uppercase tracking-widest border border-amber-500/20 px-2 py-1 rounded bg-amber-500/10">
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-villain mb-1.5">Pro · Anime arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Anime Arc</h2>
+              </div>
+              <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>
             </div>
 
             {!isPro && (
-              <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-amber-900/40 to-background border border-amber-500/30 flex items-center justify-between gap-4">
+              <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-purple-900/40 to-background border border-purple-500/30 flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-white mb-1">Unlock Anime Mode</h3>
-                  <p className="text-sm text-amber-200/70">
+                  <p className="text-sm text-purple-200/70">
                     10 exclusive anime-inspired programs. Train like the legends.
                   </p>
                 </div>
                 <Button
                   onClick={() => setShowPaywall(true)}
-                  className="bg-amber-500 text-black hover:bg-amber-400 font-bold"
+                  className="bg-purple-600 hover:bg-purple-500 text-white font-bold"
                 >
                   Unlock
                 </Button>
@@ -346,9 +350,12 @@ export default function Home() {
 
           {/* === VILLAIN WORKOUTS === */}
           <TabsContent value="villains" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-villain">Villain Arc</h2>
-              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest border border-purple-500/20 text-purple-400 px-2 py-1 rounded bg-purple-500/10">
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-villain mb-1.5">Pro · Villain arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Villain Arc</h2>
+              </div>
+              <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>
             </div>
@@ -454,7 +461,7 @@ export default function Home() {
                     {(() => {
                       const lvl = progress.profile.experienceLevel ?? "beginner";
                       const map: Record<string, { tier: string; color: string; emoji: string; desc: string }> = {
-                        beginner:     { tier: "Foundation", color: "text-green-400",  emoji: "🌱", desc: "Full body, 3× per week" },
+                        beginner:     { tier: "Foundation", color: "text-cyan-400",   emoji: "🌱", desc: "Full body, 3× per week" },
                         intermediate: { tier: "Blueprint",  color: "text-cyan-400",   emoji: "⚔️", desc: "Upper/Lower, 4× per week" },
                         advanced:     { tier: "Nemesis",    color: "text-purple-400", emoji: "🔥", desc: "PPL + Hypertrophy, 5–6× per week" },
                         veteran:      { tier: "Nemesis",    color: "text-purple-400", emoji: "⚡", desc: "PPL + Hypertrophy, 5–6× per week" },
@@ -502,7 +509,7 @@ export default function Home() {
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                           key={value}
-                          className="text-3xl font-display font-bold tabular-nums mb-1"
+                          className="text-4xl font-poster font-extrabold tabular-nums mb-1 leading-none"
                           initial={{ opacity: 0, y: -6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 6 }}
@@ -520,7 +527,7 @@ export default function Home() {
 
                 {/* Training calendar */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-2">Training Calendar</h3>
+                  <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide mb-2">Training Calendar</h3>
                   <ProgressChart logs={progress?.logs ?? []} />
                 </div>
 
@@ -548,7 +555,7 @@ export default function Home() {
 
                   return (
                     <div className="bg-card border border-white/5 p-6 rounded-2xl space-y-5">
-                      <h3 className="text-lg font-bold">Muscle Training Map</h3>
+                      <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Muscle Training Map</h3>
 
                       {hasAnyData ? (
                         <>
@@ -616,7 +623,7 @@ export default function Home() {
 
                 {/* Workout History with expandable sets detail */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-4">Workout History</h3>
+                  <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide mb-4">Workout History</h3>
                   <div className="space-y-2">
                     {(progress?.logs ?? [])
                       .slice()
@@ -639,7 +646,7 @@ export default function Home() {
                                 <Dumbbell className="w-4 h-4 text-muted-foreground" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="font-semibold text-sm truncate">{log.workoutName}</div>
+                                <div className="font-poster text-base font-bold uppercase tracking-wide truncate">{log.workoutName}</div>
                                 <div className="text-xs text-muted-foreground flex items-center gap-2">
                                   <span>{log.date}</span>
                                   <span>·</span>
@@ -724,8 +731,8 @@ export default function Home() {
 
                 <DeleteAccountCard />
 
-                {/* Feedback card */}
-                <div className="bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-white/10 p-5 rounded-2xl flex items-center justify-between gap-4">
+                {/* Feedback card — neutral surface (2+1: no mixing both tier accents) */}
+                <div className="bg-white/[0.03] border border-white/10 p-5 rounded-2xl flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="text-2xl">💬</div>
                     <div>
@@ -746,14 +753,13 @@ export default function Home() {
                 {/* Training system guide */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl space-y-4">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-green-400" />
-                    <h3 className="text-lg font-bold">Training System</h3>
+                    <TrendingUp className="w-5 h-5 text-muted-foreground" />
+                    <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Training System</h3>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {[
                       {
                         tier: "Foundation",
-                        color: "text-green-400 bg-green-500/10 border-green-500/20",
                         sessions: "3x / week",
                         time: "40–60 min",
                         style: "Full Body A/B/C",
@@ -761,7 +767,6 @@ export default function Home() {
                       },
                       {
                         tier: "Blueprint",
-                        color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
                         sessions: "4x / week",
                         time: "55–75 min",
                         style: "Upper / Lower Split",
@@ -769,15 +774,15 @@ export default function Home() {
                       },
                       {
                         tier: "Nemesis",
-                        color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
                         sessions: "5–6x / week",
                         time: "60–90 min",
                         style: "Push / Pull / Legs",
                         desc: "Planned intensity, specialization, fatigue monitoring, deloads.",
                       },
-                    ].map(({ tier, color, sessions, time, style, desc }) => (
-                      <div key={tier} className={cn("p-4 rounded-xl border", color.split(" ").slice(1).join(" "))}>
-                        <div className={cn("text-xs font-bold uppercase tracking-widest mb-1", color.split(" ")[0])}>
+                    ].map(({ tier, sessions, time, style, desc }) => (
+                      // 2+1: the tier ladder is carried by type + order, not a third accent
+                      <div key={tier} className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
+                        <div className="text-xs font-bold uppercase tracking-widest mb-1 text-foreground">
                           {tier} Series
                         </div>
                         <div className="font-bold text-sm mb-1">{style}</div>
