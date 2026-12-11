@@ -346,7 +346,7 @@ export default function Home() {
           <TabsContent value="villains" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-display text-villain">Villain Arc</h2>
-              <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest border border-purple-500/20 text-purple-400 px-2 py-1 rounded bg-purple-500/10">
+              <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>
             </div>
@@ -452,7 +452,7 @@ export default function Home() {
                     {(() => {
                       const lvl = progress.profile.experienceLevel ?? "beginner";
                       const map: Record<string, { tier: string; color: string; emoji: string; desc: string }> = {
-                        beginner:     { tier: "Foundation", color: "text-green-400",  emoji: "🌱", desc: "Full body, 3× per week" },
+                        beginner:     { tier: "Foundation", color: "text-cyan-400",   emoji: "🌱", desc: "Full body, 3× per week" },
                         intermediate: { tier: "Blueprint",  color: "text-cyan-400",   emoji: "⚔️", desc: "Upper/Lower, 4× per week" },
                         advanced:     { tier: "Nemesis",    color: "text-purple-400", emoji: "🔥", desc: "PPL + Hypertrophy, 5–6× per week" },
                         veteran:      { tier: "Nemesis",    color: "text-purple-400", emoji: "⚡", desc: "PPL + Hypertrophy, 5–6× per week" },
@@ -722,8 +722,8 @@ export default function Home() {
 
                 <DeleteAccountCard />
 
-                {/* Feedback card */}
-                <div className="bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-white/10 p-5 rounded-2xl flex items-center justify-between gap-4">
+                {/* Feedback card — neutral surface (2+1: no mixing both tier accents) */}
+                <div className="bg-white/[0.03] border border-white/10 p-5 rounded-2xl flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="text-2xl">💬</div>
                     <div>
@@ -744,14 +744,13 @@ export default function Home() {
                 {/* Training system guide */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl space-y-4">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-green-400" />
+                    <TrendingUp className="w-5 h-5 text-muted-foreground" />
                     <h3 className="text-lg font-bold">Training System</h3>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {[
                       {
                         tier: "Foundation",
-                        color: "text-green-400 bg-green-500/10 border-green-500/20",
                         sessions: "3x / week",
                         time: "40–60 min",
                         style: "Full Body A/B/C",
@@ -759,7 +758,6 @@ export default function Home() {
                       },
                       {
                         tier: "Blueprint",
-                        color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
                         sessions: "4x / week",
                         time: "55–75 min",
                         style: "Upper / Lower Split",
@@ -767,15 +765,15 @@ export default function Home() {
                       },
                       {
                         tier: "Nemesis",
-                        color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
                         sessions: "5–6x / week",
                         time: "60–90 min",
                         style: "Push / Pull / Legs",
                         desc: "Planned intensity, specialization, fatigue monitoring, deloads.",
                       },
-                    ].map(({ tier, color, sessions, time, style, desc }) => (
-                      <div key={tier} className={cn("p-4 rounded-xl border", color.split(" ").slice(1).join(" "))}>
-                        <div className={cn("text-xs font-bold uppercase tracking-widest mb-1", color.split(" ")[0])}>
+                    ].map(({ tier, sessions, time, style, desc }) => (
+                      // 2+1: the tier ladder is carried by type + order, not a third accent
+                      <div key={tier} className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
+                        <div className="text-xs font-bold uppercase tracking-widest mb-1 text-foreground">
                           {tier} Series
                         </div>
                         <div className="font-bold text-sm mb-1">{style}</div>

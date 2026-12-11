@@ -53,8 +53,8 @@ export function ProfileCard({ profile, totalWorkouts, currentStreak }: ProfileCa
       <div className={cn(
         "absolute inset-0 opacity-[0.06] rounded-3xl",
         isVillain
-          ? "bg-gradient-to-br from-purple-500 via-pink-500 to-transparent"
-          : "bg-gradient-to-br from-cyan-400 via-blue-500 to-transparent"
+          ? "bg-gradient-to-br from-purple-500 to-transparent"
+          : "bg-gradient-to-br from-cyan-400 to-transparent"
       )} />
 
       <div className="relative z-10 space-y-5">
