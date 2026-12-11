@@ -31,8 +31,11 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
   const shouldReduce = useReducedMotion();
 
   // One accent per card = the tier (DESIGN 2+1). Gold is reserved as a state
-  // color for the "too advanced" warning only. Tokens only — no hardcoded hex.
-  const accent = isVillain ? "var(--villain)" : "var(--hero)";
+  // color = the tier, EXCEPT when the workout is too advanced for this user —
+  // then the whole card shifts to gold as an "elite / caution" signal. Tokens only.
+  const accent = showWarning ? "var(--gold)" : isVillain ? "var(--villain)" : "var(--hero)";
+  // Gold and cyan are light accents → dark button text; purple → white.
+  const ctaText = isVillain && !showWarning ? "text-white" : "text-background";
   const monogram = workout.name.trim().charAt(0).toUpperCase();
   // Eyebrow: series + equipment, quietly.
   const eyebrow = [workout.series, workout.equipment].filter(Boolean).join(" · ");
@@ -86,14 +89,10 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
             <Lock className="h-3 w-3" /> Pro
           </span>
         )}
-        {/* Difficulty tag (gold when the workout is too advanced for the user) */}
+        {/* Difficulty tag — follows the card accent (gold when too advanced) */}
         <span
           className="relative z-[2] rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider"
-          style={
-            showWarning
-              ? { color: "hsl(var(--gold))", background: "hsl(var(--gold) / 0.16)", border: "1px solid hsl(var(--gold) / 0.5)" }
-              : { color: `hsl(${accent})`, background: `hsl(${accent} / 0.16)`, border: `1px solid hsl(${accent} / 0.45)` }
-          }
+          style={{ color: `hsl(${accent})`, background: `hsl(${accent} / 0.16)`, border: `1px solid hsl(${accent} / 0.45)` }}
         >
           {workout.difficulty}
         </span>
@@ -144,7 +143,7 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
             onClick={onUnlock}
             className={cn(
               "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide transition-transform active:scale-[0.98]",
-              isVillain ? "text-white" : "text-background"
+              ctaText
             )}
             style={{ background: `hsl(${accent})`, boxShadow: `0 10px 24px -12px hsl(${accent} / 0.7)` }}
           >
@@ -155,7 +154,7 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
             <Button
               className={cn(
                 "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide transition-transform active:scale-[0.98]",
-                isVillain ? "text-white" : "text-background"
+                ctaText
               )}
               style={{ background: `hsl(${accent})`, boxShadow: `0 10px 24px -12px hsl(${accent} / 0.7)` }}
             >
