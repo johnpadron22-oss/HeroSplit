@@ -56,6 +56,17 @@ export function ProfileCard({ profile, totalWorkouts, currentStreak }: ProfileCa
           ? "bg-gradient-to-br from-purple-500 to-transparent"
           : "bg-gradient-to-br from-cyan-400 to-transparent"
       )} />
+      {/* Halftone texture fading from the accent corner — matches the workout cards */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-3xl opacity-40"
+        style={{
+          backgroundImage: "radial-gradient(hsl(var(--background) / 0.85) 1.5px, transparent 1.6px)",
+          backgroundSize: "9px 9px",
+          WebkitMaskImage: `radial-gradient(90% 80% at 100% 0%, #000, transparent 60%)`,
+          maskImage: `radial-gradient(90% 80% at 100% 0%, #000, transparent 60%)`,
+        }}
+      />
 
       <div className="relative z-10 space-y-5">
         {/* Top row — path badge + archetype */}
@@ -75,7 +86,7 @@ export function ProfileCard({ profile, totalWorkouts, currentStreak }: ProfileCa
             </div>
 
             {/* Alias */}
-            <h2 className="text-2xl font-display font-black leading-tight">
+            <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-[0.92]">
               {profile.alias ?? "Unknown Hero"}
             </h2>
 
@@ -137,21 +148,21 @@ export function ProfileCard({ profile, totalWorkouts, currentStreak }: ProfileCa
             <div className="flex justify-center mb-1">
               <Dumbbell className="w-4 h-4 text-muted-foreground" />
             </div>
-            <div className="text-xl font-display font-bold">{isPrivate ? "•••" : totalWorkouts}</div>
+            <div className="text-3xl font-poster font-extrabold tabular-nums">{isPrivate ? "•••" : totalWorkouts}</div>
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Sessions</div>
           </div>
           <div className="bg-white/[0.03] border border-white/5 rounded-xl p-3 text-center">
             <div className="flex justify-center mb-1">
               <Flame className="w-4 h-4 text-orange-400" />
             </div>
-            <div className="text-xl font-display font-bold">{isPrivate ? "•••" : currentStreak}</div>
+            <div className="text-3xl font-poster font-extrabold tabular-nums">{isPrivate ? "•••" : currentStreak}</div>
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Streak</div>
           </div>
           <div className="bg-white/[0.03] border border-white/5 rounded-xl p-3 text-center">
             <div className="flex justify-center mb-1">
               <Trophy className="w-4 h-4 text-yellow-400" />
             </div>
-            <div className={cn("text-xl font-display font-bold", rankInfo.tailwindText)}>
+            <div className={cn("text-3xl font-poster font-extrabold", rankInfo.tailwindText)}>
               {rankInfo.rank}
             </div>
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider">Rank</div>

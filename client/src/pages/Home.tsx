@@ -509,7 +509,7 @@ export default function Home() {
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                           key={value}
-                          className="text-3xl font-display font-bold tabular-nums mb-1"
+                          className="text-4xl font-poster font-extrabold tabular-nums mb-1 leading-none"
                           initial={{ opacity: 0, y: -6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 6 }}
@@ -527,7 +527,7 @@ export default function Home() {
 
                 {/* Training calendar */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-2">Training Calendar</h3>
+                  <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide mb-2">Training Calendar</h3>
                   <ProgressChart logs={progress?.logs ?? []} />
                 </div>
 
@@ -555,7 +555,7 @@ export default function Home() {
 
                   return (
                     <div className="bg-card border border-white/5 p-6 rounded-2xl space-y-5">
-                      <h3 className="text-lg font-bold">Muscle Training Map</h3>
+                      <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Muscle Training Map</h3>
 
                       {hasAnyData ? (
                         <>
@@ -623,7 +623,7 @@ export default function Home() {
 
                 {/* Workout History with expandable sets detail */}
                 <div className="bg-card border border-white/5 p-6 rounded-2xl">
-                  <h3 className="text-lg font-bold mb-4">Workout History</h3>
+                  <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide mb-4">Workout History</h3>
                   <div className="space-y-2">
                     {(progress?.logs ?? [])
                       .slice()
@@ -646,7 +646,7 @@ export default function Home() {
                                 <Dumbbell className="w-4 h-4 text-muted-foreground" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="font-semibold text-sm truncate">{log.workoutName}</div>
+                                <div className="font-poster text-base font-bold uppercase tracking-wide truncate">{log.workoutName}</div>
                                 <div className="text-xs text-muted-foreground flex items-center gap-2">
                                   <span>{log.date}</span>
                                   <span>·</span>
@@ -754,7 +754,7 @@ export default function Home() {
                 <div className="bg-card border border-white/5 p-6 rounded-2xl space-y-4">
                   <div className="flex items-center gap-2">
                     <TrendingUp className="w-5 h-5 text-muted-foreground" />
-                    <h3 className="text-lg font-bold">Training System</h3>
+                    <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Training System</h3>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {[
