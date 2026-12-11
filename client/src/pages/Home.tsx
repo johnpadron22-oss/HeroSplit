@@ -230,8 +230,11 @@ export default function Home() {
 
           {/* === HERO WORKOUTS === */}
           <TabsContent value="browse" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-hero">Hero Workouts</h2>
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-hero mb-1.5">Choose your arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Hero Workouts</h2>
+              </div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest border border-cyan-500/20 px-2 py-1 rounded bg-cyan-500/10">
                 4 Free + Pro
               </span>
@@ -296,8 +299,11 @@ export default function Home() {
 
           {/* === ANIME WORKOUTS === */}
           <TabsContent value="anime" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-villain">Anime Arc</h2>
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-villain mb-1.5">Pro · Anime arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Anime Arc</h2>
+              </div>
               <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>
@@ -344,8 +350,11 @@ export default function Home() {
 
           {/* === VILLAIN WORKOUTS === */}
           <TabsContent value="villains" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-display text-villain">Villain Arc</h2>
+            <div className="flex justify-between items-end mb-6">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.28em] text-villain mb-1.5">Pro · Villain arc</div>
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-none">Villain Arc</h2>
+              </div>
               <span className="text-xs font-mono text-purple-400 uppercase tracking-widest border border-purple-500/20 px-2 py-1 rounded bg-purple-500/10">
                 Pro Only
               </span>

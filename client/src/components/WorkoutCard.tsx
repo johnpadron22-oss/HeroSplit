@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
-import { AlertTriangle, ArrowRight, Activity, Clock } from "lucide-react";
+import { AlertTriangle, ArrowRight, Activity, Clock, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
@@ -30,6 +30,13 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
   // Detail 11: interruptible animations — respect reduced-motion preference
   const shouldReduce = useReducedMotion();
 
+  // One accent per card = the tier (DESIGN 2+1). Gold is reserved as a state
+  // color for the "too advanced" warning only. Tokens only — no hardcoded hex.
+  const accent = isVillain ? "var(--villain)" : "var(--hero)";
+  const monogram = workout.name.trim().charAt(0).toUpperCase();
+  // Eyebrow: series + equipment, quietly.
+  const eyebrow = [workout.series, workout.equipment].filter(Boolean).join(" · ");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -38,75 +45,97 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
       transition={{ duration: 0.3 }}
       // Detail 7: pre-fetch the workout program as soon as the user hovers
       onHoverStart={() => !isLocked && prefetch(workout.slug)}
-      className={cn(
-        "relative overflow-hidden rounded-2xl border bg-card shadow-lg transition-all flex flex-col",
-        isVillain
-          ? "border-purple-500/20 shadow-purple-900/10 hover:shadow-purple-900/20"
-          : "border-cyan-500/20 shadow-cyan-900/10 hover:shadow-cyan-900/20"
-      )}
+      className="group relative flex flex-col overflow-hidden rounded-[26px] bg-card transition-shadow"
+      style={{
+        border: `1px solid hsl(${accent} / 0.22)`,
+        boxShadow: `inset 0 1px 0 hsl(${accent} / 0.06), 0 26px 54px -30px hsl(${accent} / 0.35)`,
+      }}
     >
-      {/* Background gradient */}
-      <div className={cn(
-        "absolute inset-0 opacity-10",
-        isVillain
-          ? "bg-gradient-to-br from-purple-600 via-transparent to-transparent"
-          : "bg-gradient-to-br from-cyan-600 via-transparent to-transparent"
-      )} />
-
-      <div className="relative p-6 flex flex-col flex-1">
-        {/* Emoji */}
+      {/* ── Art header: accent glow + halftone + ghosted monogram (stands in for character art) ── */}
+      <div className="relative flex h-44 items-end overflow-hidden p-4">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `radial-gradient(120% 95% at 85% 0%, hsl(${accent} / 0.5), transparent 60%)` }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-50"
+          style={{
+            backgroundImage: "radial-gradient(hsl(var(--background) / 0.85) 1.5px, transparent 1.6px)",
+            backgroundSize: "9px 9px",
+            WebkitMaskImage: "radial-gradient(120% 95% at 85% 0%, #000, transparent 65%)",
+            maskImage: "radial-gradient(120% 95% at 85% 0%, #000, transparent 65%)",
+          }}
+        />
+        {/* Giant ghosted archetype monogram */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-2 -top-7 select-none font-poster font-extrabold leading-none text-foreground/[0.06]"
+          style={{ fontSize: "160px", letterSpacing: "-0.04em" }}
+        >
+          {monogram}
+        </span>
+        {/* Avatar emoji */}
         {workout.avatarEmoji && (
-          <div className="absolute top-4 right-4 text-4xl select-none opacity-80">
+          <span className="pointer-events-none absolute right-5 top-5 select-none text-5xl drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]">
             {workout.avatarEmoji}
+          </span>
+        )}
+        {/* Pro lock chip */}
+        {isLocked && (
+          <span className="absolute right-4 top-4 z-[2] inline-flex items-center gap-1 rounded-full bg-background/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-foreground backdrop-blur-sm">
+            <Lock className="h-3 w-3" /> Pro
+          </span>
+        )}
+        {/* Difficulty tag (gold when the workout is too advanced for the user) */}
+        <span
+          className="relative z-[2] rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider"
+          style={
+            showWarning
+              ? { color: "hsl(var(--gold))", background: "hsl(var(--gold) / 0.16)", border: "1px solid hsl(var(--gold) / 0.5)" }
+              : { color: `hsl(${accent})`, background: `hsl(${accent} / 0.16)`, border: `1px solid hsl(${accent} / 0.45)` }
+          }
+        >
+          {workout.difficulty}
+        </span>
+      </div>
+
+      {/* ── Body ── */}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        {eyebrow && (
+          <div className="mb-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-muted-foreground line-clamp-1">
+            {eyebrow}
           </div>
         )}
 
-        {/* Difficulty + equipment row */}
-        <div className="flex flex-wrap items-center gap-2 mb-4 pr-10">
-          <div className={cn(
-            "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shrink-0",
-            isVillain
-              ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
-              : "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
-          )}>
-            {workout.difficulty}
-          </div>
-          {workout.equipment && (
-            <div className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter bg-white/5 text-muted-foreground border border-white/10 max-w-[90px] truncate">
-              {workout.equipment}
-            </div>
-          )}
-        </div>
+        <h3 className="mb-3 font-poster text-[2rem] font-extrabold uppercase leading-[0.92] tracking-wide line-clamp-2">
+          {workout.name}
+        </h3>
 
-        {/* Title */}
-        <h3 className="text-xl font-bold font-display mb-1 line-clamp-1">{workout.name}</h3>
-        {workout.series && (
-          <div className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/5 text-muted-foreground border border-white/10 mb-2 w-fit">
-            {workout.series}
-          </div>
-        )}
-        <p className="text-sm text-muted-foreground mb-4 line-clamp-2 flex-1">
+        <p className="mb-4 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
           {workout.description}
         </p>
 
         {/* Beginner warning */}
         {showWarning && (
-          <div className="flex items-center gap-1.5 mb-4 text-xs text-muted-foreground">
-            <AlertTriangle className="w-3 h-3 shrink-0 text-yellow-500/60" />
-            <span>Advanced difficulty — consider starting with Intermediate.</span>
+          <div
+            className="mb-4 flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs leading-snug"
+            style={{ color: "hsl(var(--gold))", background: "hsl(var(--gold) / 0.07)", border: "1px solid hsl(var(--gold) / 0.25)" }}
+          >
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <span>Built for experienced lifters — consider starting with an Intermediate workout.</span>
           </div>
         )}
 
         {/* Meta */}
-        <div className="flex items-center gap-4 text-xs text-muted-foreground mb-5">
-          <div className="flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
-            <span>{workout.estDuration || "30–45"} min</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5" />
-            <span>{workout.exerciseCount || 5} exercises</span>
-          </div>
+        <div className="mb-5 flex items-center gap-5 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1.5 tabular-nums">
+            <Clock className="h-3.5 w-3.5" />
+            {workout.estDuration || "30–45"} min
+          </span>
+          <span className="flex items-center gap-1.5 tabular-nums">
+            <Activity className="h-3.5 w-3.5" />
+            {workout.exerciseCount || 5} exercises
+          </span>
         </div>
 
         {/* CTA — Detail 13: min 44px tap target for gym use */}
@@ -114,11 +143,10 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
           <Button
             onClick={onUnlock}
             className={cn(
-              "w-full font-semibold min-h-[44px] rounded-xl",
-              isVillain
-                ? "bg-purple-600 hover:bg-purple-500 text-white"
-                : "bg-cyan-600 hover:bg-cyan-500 text-black"
+              "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide transition-transform active:scale-[0.98]",
+              isVillain ? "text-white" : "text-background"
             )}
+            style={{ background: `hsl(${accent})`, boxShadow: `0 10px 24px -12px hsl(${accent} / 0.7)` }}
           >
             Unlock Pro
           </Button>
@@ -126,13 +154,12 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
           <Link href={`/workout/${workout.slug}`} className="w-full">
             <Button
               className={cn(
-                "w-full font-semibold transition-all min-h-[44px] rounded-xl",
-                isVillain
-                  ? "bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-900/20"
-                  : "bg-cyan-600 hover:bg-cyan-500 text-black shadow-lg shadow-cyan-900/20"
+                "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide transition-transform active:scale-[0.98]",
+                isVillain ? "text-white" : "text-background"
               )}
+              style={{ background: `hsl(${accent})`, boxShadow: `0 10px 24px -12px hsl(${accent} / 0.7)` }}
             >
-              Start Workout <ArrowRight className="w-4 h-4 ml-2" />
+              Start Workout <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
         )}
