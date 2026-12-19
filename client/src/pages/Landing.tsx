@@ -252,10 +252,10 @@ export default function Landing() {
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">The Fitness RPG</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-display font-black tracking-tight leading-[1.05] mb-6">
+            <motion.h1 variants={fadeUp} className="font-poster text-6xl md:text-7xl font-extrabold uppercase tracking-wide leading-[0.9] mb-6">
               Train Like Your<br />
               <span className="text-hero">
-                Favorite Hero.
+                Favorite Hero
               </span>
             </motion.h1>
 
@@ -287,7 +287,7 @@ export default function Landing() {
                 { value: "Free", label: "To Start" },
               ].map((s) => (
                 <div key={s.label}>
-                  <span className="text-xl font-display font-black text-white">{s.value}</span>
+                  <span className="text-2xl font-poster font-extrabold text-white tabular-nums">{s.value}</span>
                   <span className="text-sm text-muted-foreground ml-1.5">{s.label}</span>
                 </div>
               ))}
@@ -319,7 +319,7 @@ export default function Landing() {
             className="text-center mb-8"
           >
             <motion.p variants={fadeUp} className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">How it works</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-display font-black">Three steps to your first session</motion.h2>
+            <motion.h2 variants={fadeUp} className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Three steps to your first session</motion.h2>
           </motion.div>
 
           <div className="flex flex-wrap justify-center gap-6">
@@ -385,7 +385,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Progressive system</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">Built to scale with you</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Built to scale with you</h2>
             <p className="text-muted-foreground mt-3 max-w-md mx-auto">Start where you are. Every tier uses <strong className="text-foreground">double progression</strong> — add reps, then add weight. No guesswork.</p>
           </div>
 
@@ -487,7 +487,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Everything included</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">The full system</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">The full system</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -553,7 +553,7 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Pricing</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">Simple. No tricks.</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Simple. No tricks.</h2>
             <p className="text-muted-foreground mt-3">Start free. Unlock everything for less than a protein bar a week.</p>
 
             {/* Toggle */}
@@ -580,7 +580,7 @@ export default function Landing() {
             <div className="p-8 rounded-2xl border border-white/10 bg-card">
               <div className="mb-6">
                 <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2">Free</div>
-                <div className="text-5xl font-display font-black mb-1">$0</div>
+                <div className="text-6xl font-poster font-extrabold mb-1 tabular-nums">$0</div>
                 <div className="text-sm text-muted-foreground">forever</div>
               </div>
               <Button
@@ -620,7 +620,7 @@ export default function Landing() {
                     </div>
                   )}
                 </div>
-                <div className="text-5xl font-display font-black mb-1">
+                <div className="text-6xl font-poster font-extrabold mb-1 tabular-nums">
                   {billingPlan === "annual" ? "$39.99" : "$4.99"}
                 </div>
                 <div className="text-sm text-muted-foreground mb-6">
@@ -670,8 +670,8 @@ export default function Landing() {
             viewport={{ once: true, margin: "-60px" }}
           >
             <motion.div variants={fadeUp} className="text-6xl mb-6">⚔️</motion.div>
-            <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-display font-black mb-4">
-              Your next PR is waiting.
+            <motion.h2 variants={fadeUp} className="font-poster text-5xl md:text-6xl font-extrabold uppercase tracking-wide mb-4">
+              Your next PR is waiting
             </motion.h2>
             <motion.p variants={fadeUp} className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
               Join free. Pick your archetype. Log your first session in under 2 minutes.
