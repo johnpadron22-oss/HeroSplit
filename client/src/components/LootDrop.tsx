@@ -118,7 +118,7 @@ export function LootDrop({ isVillain, onClose }: LootDropProps) {
 
             {/* Item name + stat */}
             <div>
-              <div className="font-display font-black text-lg leading-tight">{loot.name}</div>
+              <div className="font-poster font-extrabold uppercase tracking-wide text-lg leading-tight">{loot.name}</div>
               <div className={cn("text-sm font-semibold", style.text)}>{loot.description}</div>
             </div>
 

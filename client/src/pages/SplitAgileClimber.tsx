@@ -38,7 +38,7 @@ export default function SplitAgileClimber() {
 
         <div className="space-y-4">
           <div className="text-6xl">🧗</div>
-          <h1 className="text-4xl font-display font-black tracking-tight leading-tight">
+          <h1 className="font-poster text-5xl font-extrabold uppercase tracking-wide leading-[0.95]">
             Agile Climber Program
           </h1>
           <p className="text-muted-foreground leading-relaxed">
@@ -54,7 +54,7 @@ export default function SplitAgileClimber() {
         </div>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-display font-black">Program Overview</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Program Overview</h2>
           <div className="space-y-3">
             {OVERVIEW.map((phase) => (
               <div key={phase.week} className="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
@@ -71,7 +71,7 @@ export default function SplitAgileClimber() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-display font-black">Equipment Needed</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Equipment Needed</h2>
           <ul className="space-y-1.5">
             {EQUIPMENT.map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -82,7 +82,7 @@ export default function SplitAgileClimber() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-display font-black">Who It's For</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Who It's For</h2>
           <ul className="space-y-1.5">
             {WHO_FOR.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -93,7 +93,7 @@ export default function SplitAgileClimber() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-display font-black">What to Expect</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">What to Expect</h2>
           <div className="grid grid-cols-2 gap-3">
             {[
               { day: "Day 0",  label: "Sign up free — no credit card" },
@@ -110,7 +110,7 @@ export default function SplitAgileClimber() {
         </section>
 
         <div className="-mx-6 px-6 py-8 border-y border-cyan-500/20 bg-cyan-500/5 text-center space-y-3">
-          <h2 className="text-xl font-display font-black">Start Agile Climber — Free</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Start Agile Climber — Free</h2>
           <p className="text-sm text-muted-foreground">Create a free account and track every session with XP, streaks and loot drops.</p>
           <Link href="/landing">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl transition-colors text-sm">
@@ -120,7 +120,7 @@ export default function SplitAgileClimber() {
         </div>
 
         <section className="space-y-3">
-          <h2 className="text-base font-display font-black text-muted-foreground">Other Free Programs</h2>
+          <h2 className="font-poster text-lg font-extrabold uppercase tracking-wide text-muted-foreground">Other Free Programs</h2>
           <div className="flex flex-col gap-2">
             <Link href="/splits/night-acrobat" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               🦅 Night Acrobat — Bodyweight calisthenics →

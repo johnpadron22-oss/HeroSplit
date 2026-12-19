@@ -110,7 +110,7 @@ export function FeedbackDialog({ open, onOpenChange, profile }: FeedbackDialogPr
           <div className="p-8 text-center space-y-5">
             <div className="text-5xl">🙏</div>
             <div className="space-y-2">
-              <h3 className="text-xl font-display font-black">Thanks for the intel!</h3>
+              <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Thanks for the intel!</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Every piece of feedback shapes what HeroSplit becomes next. We read every single one.
               </p>
@@ -126,7 +126,7 @@ export function FeedbackDialog({ open, onOpenChange, profile }: FeedbackDialogPr
               <DialogHeader>
                 <div className="flex items-center gap-2 mb-1">
                   <MessageSquarePlus className="w-5 h-5 text-purple-400" />
-                  <DialogTitle className="text-lg font-display font-black">Share Your Insights</DialogTitle>
+                  <DialogTitle className="font-poster text-xl font-extrabold uppercase tracking-wide">Share Your Insights</DialogTitle>
                 </div>
                 <DialogDescription className="text-xs text-muted-foreground">
                   Characters you want. How we can improve. Your training wins. We want to hear it all.
