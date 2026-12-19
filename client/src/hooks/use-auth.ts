@@ -32,6 +32,14 @@ export function useAuth() {
     return error ? { error: error.message } : {};
   };
 
+  const signInWithGoogle = async (redirectPath: string): Promise<{ error?: string }> => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}${redirectPath}` },
+    });
+    return error ? { error: error.message } : {};
+  };
+
   const logout = () => supabase.auth.signOut();
 
   return {
@@ -39,6 +47,7 @@ export function useAuth() {
     isLoading,
     isAuthenticated: !!user,
     sendMagicLink,
+    signInWithGoogle,
     logout,
     isLoggingOut: false,
   };

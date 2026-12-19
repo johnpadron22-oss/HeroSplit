@@ -14,7 +14,7 @@ Go through each item; fix only what fails, one item per commit.
 | # | Check | Status |
 |---|---|---|
 | 1 | Onboarding works start to finish on a phone (fixes tested at 390px against a stand-in database; still needs one real-phone run with real sign-in) | ☐ |
-| 2 | Sign-up / sign-in: magic link and Google, on web and inside the app | ☐ |
+| 2 | Sign-up / sign-in: magic link and Google, on web and inside the app (web code fixed; needs one real run of each on production. In-app sign-in moves to Step 4.3: the native apps have no deep links yet) | ☐ |
 | 3 | Email verification (magic link only signs in verified emails) | ☐ |
 | 4 | Account deletion works end to end | ☐ |
 | 5 | Loading, empty, error and offline states on every screen | ☐ |

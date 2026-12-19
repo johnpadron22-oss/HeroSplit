@@ -31,7 +31,7 @@ const BUILD_ITEMS = [
 
 export default function Onboarding() {
   const [, navigate] = useLocation();
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, isLoading: authLoading, signInWithGoogle } = useAuth();
   const { data: progress, isLoading: progressLoading } = useUserProgress();
   const queryClient = useQueryClient();
   const { answers, setAnswer, reset } = useOnboardingStore();
@@ -131,10 +131,7 @@ export default function Onboarding() {
   }
 
   async function handleGoogleSignIn() {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.href },
-    });
+    await signInWithGoogle('/onboarding');
   }
 
   if (authLoading || (user && progressLoading)) {

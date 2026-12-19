@@ -4,7 +4,7 @@ import { X, Mail } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
 export function MagicLinkModal({ onClose, redirectPath }: { onClose: () => void; redirectPath?: string }) {
-  const { sendMagicLink } = useAuth();
+  const { sendMagicLink, signInWithGoogle } = useAuth();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -48,6 +48,17 @@ export function MagicLinkModal({ onClose, redirectPath }: { onClose: () => void;
                 <p className="text-xs text-muted-foreground">No password needed</p>
               </div>
             </div>
+            {/* Onboarding passes redirectPath and shows its own Google button. */}
+            {!redirectPath && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={async () => setError((await signInWithGoogle("/landing")).error ?? "")}
+                className="w-full h-11 rounded-xl font-bold text-sm mb-4"
+              >
+                Continue with Google
+              </Button>
+            )}
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Detail 15: email autocomplete helps password managers fill the field */}
               <input

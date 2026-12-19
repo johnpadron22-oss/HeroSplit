@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
+import { arrivedFromSignIn } from "@/lib/supabase";
 import { Switch, Route, Redirect } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -29,6 +30,22 @@ function PageLoader() {
   );
 }
 
+function SignInFailed() {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+  return (
+    <div role="alert" className="fixed inset-x-4 top-4 z-50 mx-auto max-w-md rounded-2xl border border-destructive/50 bg-card p-4 text-sm shadow-2xl">
+      <p className="font-bold">Sign-in didn't finish</p>
+      <p className="mt-1 text-muted-foreground">
+        Email links work once, expire, and must be opened in the same browser where you asked for them. Please try again.
+      </p>
+      <button type="button" onClick={() => setDismissed(true)} className="mt-2 font-semibold underline">
+        Dismiss
+      </button>
+    </div>
+  );
+}
+
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
 
@@ -36,6 +53,7 @@ function Router() {
 
   return (
     <Suspense fallback={<PageLoader />}>
+      {arrivedFromSignIn && !isAuthenticated && <SignInFailed />}
       <Switch>
         <Route path="/onboarding">
           <Onboarding />
