@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, Check } from 'lucide-react';
@@ -7,10 +7,11 @@ import { useUserProgress } from '@/hooks/use-workouts';
 import { supabase } from '@/lib/supabase';
 import { useQueryClient } from '@tanstack/react-query';
 import { cn } from '@/lib/utils';
-import { useOnboardingStore, clear as clearOnboarding } from '@/features/onboarding/store';
+import { useOnboardingStore, clear as clearOnboarding, hasPendingAnswers } from '@/features/onboarding/store';
 import { QUIZ_STEPS, TOTAL_QUIZ_STEPS } from '@/features/onboarding/steps.config';
 import { generatePlan } from '@/features/onboarding/planGenerator';
 import { OnboardingScreen } from '@/features/onboarding/OnboardingScreen';
+import { MagicLinkModal } from '@/components/MagicLinkModal';
 import type { PlanResult, Day } from '@/features/onboarding/types';
 
 type Screen = 'welcome' | 'quiz' | 'building' | 'reveal' | 'account' | 'handoff';
@@ -30,7 +31,7 @@ const BUILD_ITEMS = [
 
 export default function Onboarding() {
   const [, navigate] = useLocation();
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, isLoading: authLoading, signInWithGoogle } = useAuth();
   const { data: progress, isLoading: progressLoading } = useUserProgress();
   const queryClient = useQueryClient();
   const { answers, setAnswer, reset } = useOnboardingStore();
@@ -40,6 +41,10 @@ export default function Onboarding() {
   const [plan, setPlan] = useState<PlanResult | null>(null);
   const [buildStep, setBuildStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [showEmail, setShowEmail] = useState(false);
+  // Save automatically only once; after a failure the user decides when to retry.
+  const autoSaved = useRef(false);
   const [direction, setDirection] = useState(1); // 1 = forward, -1 = back
 
   // After Google OAuth, user lands back on /onboarding with auth
@@ -49,13 +54,14 @@ export default function Onboarding() {
 
     const hasArchetype = !!progress?.profile?.archetype;
     if (hasArchetype) {
+      clearOnboarding();
       navigate('/');
       return;
     }
 
     // Authenticated but no archetype → check if we have local answers to save
-    const hasLocalAnswers = !!answers.archetype && !!answers.goal && !!answers.fitnessLevel;
-    if (hasLocalAnswers) {
+    if (screen === 'welcome' && hasPendingAnswers(answers) && !autoSaved.current) {
+      autoSaved.current = true;
       void saveAndComplete();
     }
     // else fall through to show quiz from beginning
@@ -64,19 +70,22 @@ export default function Onboarding() {
   async function saveAndComplete() {
     if (!user) return;
     setSaving(true);
+    setSaveFailed(false);
     const p = generatePlan(answers);
-    try {
-      await supabase.from('user_profiles').update({
-        archetype:        p.archetype,
-        path:             'hero',
-        alias:            user.email?.split('@')[0] ?? 'Hero',
-        experience_level: answers.fitnessLevel ?? 'beginner',
-      }).eq('user_id', user.id);
-    } catch {
-      // non-fatal
+    // Upsert: a new account has no profile row yet. The database sets user_id.
+    const { error } = await supabase.from('user_profiles').upsert({
+      archetype:        p.archetype,
+      path:             'hero',
+      alias:            (user.email?.split('@')[0] || 'Hero').slice(0, 40),
+      experience_level: answers.fitnessLevel ?? 'beginner',
+    }, { onConflict: 'user_id' });
+    if (error) {
+      setSaveFailed(true);
+      setSaving(false);
+      return;
     }
     clearOnboarding();
-    queryClient.invalidateQueries({ queryKey: ['userProgress'] });
+    await queryClient.invalidateQueries({ queryKey: ['userProgress'] });
     setSaving(false);
     navigate('/');
   }
@@ -106,14 +115,15 @@ export default function Onboarding() {
       setScreen('quiz');
       setQuizIndex(TOTAL_QUIZ_STEPS - 1);
     } else if (screen === 'account') {
-      setScreen('reveal');
+      setScreen(plan ? 'reveal' : 'welcome');
     }
   }
 
   function advanceQuiz() {
     setDirection(1);
     if (quizIndex < TOTAL_QUIZ_STEPS - 1) {
-      setQuizIndex((i) => i + 1);
+      // A double tap, or a tap on the outgoing screen, must not skip a question.
+      setQuizIndex((i) => (i === quizIndex ? i + 1 : i));
     } else {
       setBuildStep(0);
       setScreen('building');
@@ -121,10 +131,7 @@ export default function Onboarding() {
   }
 
   async function handleGoogleSignIn() {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.href },
-    });
+    await signInWithGoogle('/onboarding');
   }
 
   if (authLoading || (user && progressLoading)) {
@@ -140,6 +147,29 @@ export default function Onboarding() {
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
         <div className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
         <p className="text-sm text-muted-foreground">Saving your plan…</p>
+      </div>
+    );
+  }
+
+  if (saveFailed) {
+    return (
+      <div role="alert" className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <h2 className="text-2xl font-display font-black">Your plan didn't save</h2>
+        <p className="text-sm text-muted-foreground max-w-xs">Check your connection and try again. Your answers are still on this device.</p>
+        <button
+          type="button"
+          onClick={() => void saveAndComplete()}
+          className="w-full max-w-xs h-14 rounded-2xl bg-cyan-500 text-black font-bold text-base hover:bg-cyan-400 transition-all"
+        >
+          Try again
+        </button>
+        <button
+          type="button"
+          onClick={() => { clearOnboarding(); navigate('/'); }}
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Continue without saving
+        </button>
       </div>
     );
   }
@@ -162,7 +192,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       {(showBack || showProgress) && (
-        <div className="flex items-center gap-3 px-6 pt-safe pt-4 pb-2 shrink-0">
+        <div className="flex items-center gap-3 px-6 pt-safe pt-4 pb-2 shrink-0 w-full max-w-md mx-auto">
           {showBack && (
             <button
               type="button"
@@ -185,7 +215,7 @@ export default function Onboarding() {
       )}
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto px-6 pb-safe">
+      <div className="flex-1 overflow-y-auto px-6 pb-safe w-full max-w-md mx-auto">
         <AnimatePresence mode="wait" custom={direction}>
           {/* ── WELCOME ──────────────────────────────────────────────────── */}
           {screen === 'welcome' && (
@@ -222,7 +252,7 @@ export default function Onboarding() {
                 {!user && (
                   <button
                     type="button"
-                    onClick={handleGoogleSignIn}
+                    onClick={() => { setDirection(1); setScreen('account'); }}
                     className="w-full h-14 rounded-2xl border-2 border-white/15 bg-white/[0.03] text-sm font-semibold text-muted-foreground hover:border-white/25 hover:text-foreground transition-all"
                   >
                     I already have an account
@@ -363,13 +393,17 @@ export default function Onboarding() {
               <div className="space-y-3 pb-4">
                 <button
                   type="button"
-                  onClick={() => { setDirection(1); setScreen('account'); }}
+                  onClick={() => {
+                    if (user) { void saveAndComplete(); return; }
+                    setDirection(1);
+                    setScreen('account');
+                  }}
                   className="w-full h-14 rounded-2xl bg-cyan-500 text-black font-bold text-base hover:bg-cyan-400 active:scale-[0.98] transition-all shadow-lg shadow-cyan-900/30"
                 >
                   Save your plan →
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
-                  Create a free account to save your plan and track progress
+                  {user ? 'Saved to your account' : 'Create a free account to save your plan and track progress'}
                 </p>
               </div>
             </motion.div>
@@ -390,9 +424,11 @@ export default function Onboarding() {
               <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4">
                 <div className="text-5xl">{plan?.archetypeEmoji ?? '⚡'}</div>
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-display font-black">Save your plan</h2>
+                  <h2 className="text-2xl font-display font-black">{plan ? 'Save your plan' : 'Welcome back'}</h2>
                   <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                    Sign in to save your {plan?.archetypeName} plan and start your first workout.
+                    {plan
+                      ? `Sign in to save your ${plan.archetypeName} plan and start your first workout.`
+                      : 'Sign in to your HeroSplit account.'}
                   </p>
                 </div>
               </div>
@@ -410,6 +446,13 @@ export default function Onboarding() {
                     <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                   </svg>
                   Continue with Google
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowEmail(true)}
+                  className="w-full h-14 rounded-2xl border-2 border-white/15 bg-white/[0.03] font-semibold text-sm hover:border-white/30 hover:bg-white/[0.06] transition-all"
+                >
+                  Continue with email
                 </button>
                 <p className="text-center text-xs text-muted-foreground leading-relaxed">
                   By continuing, you agree to our{' '}
@@ -450,6 +493,8 @@ export default function Onboarding() {
           )}
         </AnimatePresence>
       </div>
+
+      {showEmail && <MagicLinkModal redirectPath="/onboarding" onClose={() => setShowEmail(false)} />}
     </div>
   );
 }

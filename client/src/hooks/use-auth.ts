@@ -24,10 +24,18 @@ export function useAuth() {
     return () => subscription.unsubscribe();
   }, []);
 
-  const sendMagicLink = async (email: string): Promise<{ error?: string }> => {
+  const sendMagicLink = async (email: string, redirectPath = "/landing"): Promise<{ error?: string }> => {
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${window.location.origin}/landing` },
+      options: { emailRedirectTo: `${window.location.origin}${redirectPath}` },
+    });
+    return error ? { error: error.message } : {};
+  };
+
+  const signInWithGoogle = async (redirectPath: string): Promise<{ error?: string }> => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}${redirectPath}` },
     });
     return error ? { error: error.message } : {};
   };
@@ -39,6 +47,7 @@ export function useAuth() {
     isLoading,
     isAuthenticated: !!user,
     sendMagicLink,
+    signInWithGoogle,
     logout,
     isLoggingOut: false,
   };

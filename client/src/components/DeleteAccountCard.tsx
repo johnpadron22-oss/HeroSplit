@@ -44,7 +44,7 @@ export function DeleteAccountCard() {
           <label htmlFor="delete-confirm" className="text-sm">
             Type <strong>{CONFIRM_PHRASE}</strong> to confirm
           </label>
-          <Input id="delete-confirm" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+          <Input id="delete-confirm" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" autoCorrect="off" />
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isPending}>Keep my account</AlertDialogCancel>
             <Button variant="destructive" disabled={typed !== CONFIRM_PHRASE || isPending} onClick={deleteAccount}>

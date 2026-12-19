@@ -28,6 +28,11 @@ export function clear(): void {
   }
 }
 
+// Answers finished before sign-in that still need saving to the profile.
+export function hasPendingAnswers(answers: Partial<OnboardingAnswers> = load()): boolean {
+  return !!answers.archetype && !!answers.goal && !!answers.fitnessLevel;
+}
+
 export function useOnboardingStore() {
   const [answers, setAnswers] = useState<Partial<OnboardingAnswers>>(load);
 
