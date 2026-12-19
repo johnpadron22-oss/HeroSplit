@@ -16,7 +16,7 @@ Go through each item; fix only what fails, one item per commit.
 | 1 | Onboarding works start to finish on a phone (fixes tested at 390px against a stand-in database; still needs one real-phone run with real sign-in) | ☐ |
 | 2 | Sign-up / sign-in: magic link and Google, on web and inside the app (web code fixed; needs one real run of each on production. In-app sign-in moves to Step 4.3: the native apps have no deep links yet) | ☐ |
 | 3 | Email verification (magic link only signs in verified emails) | ☐ |
-| 4 | Account deletion works end to end | ☐ |
+| 4 | Account deletion works end to end (flow fixed and tested against a stand-in; still needs one real deletion of a test account on production) | ☐ |
 | 5 | Loading, empty, error and offline states on every screen | ☐ |
 | 6 | Workout in progress survives a lost connection | ☐ |
 | 7 | Data persists across sign-out / sign-in and devices | ☐ |

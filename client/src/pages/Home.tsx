@@ -696,34 +696,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Subscription management — Pro users only */}
-                {isPro && progress?.subscription?.stripeCustomerId && (
-                  <div className="bg-card border border-purple-500/20 p-5 rounded-2xl flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
-                        <CreditCard className="w-5 h-5 text-purple-400" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-sm">Pro Subscription</div>
-                        <div className="text-xs text-muted-foreground">Manage billing, cancel, or view invoices</div>
-                      </div>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="shrink-0 border-purple-500/30 text-purple-300 hover:bg-purple-500/10 hover:text-purple-200"
-                      onClick={() => openPortal()}
-                      disabled={portalPending}
-                    >
-                      {portalPending
-                        ? <Loader2 className="w-4 h-4 animate-spin" />
-                        : <><ExternalLink className="w-3.5 h-3.5 mr-1.5" /> Manage</>}
-                    </Button>
-                  </div>
-                )}
-
-                <DeleteAccountCard />
-
                 {/* Feedback card */}
                 <div className="bg-gradient-to-r from-purple-950/40 to-cyan-950/40 border border-white/10 p-5 rounded-2xl flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
@@ -794,6 +766,38 @@ export default function Home() {
                   </p>
                 </div>
               </>
+            )}
+            {/* Always available, even before the first logged session */}
+            {!loadingProgress && (
+              <div className="space-y-4">
+                  {/* Subscription management — Pro users only */}
+                  {isPro && progress?.subscription?.stripeCustomerId && (
+                    <div className="bg-card border border-purple-500/20 p-5 rounded-2xl flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
+                          <CreditCard className="w-5 h-5 text-purple-400" />
+                        </div>
+                        <div>
+                          <div className="font-semibold text-sm">Pro Subscription</div>
+                          <div className="text-xs text-muted-foreground">Manage billing, cancel, or view invoices</div>
+                        </div>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="shrink-0 border-purple-500/30 text-purple-300 hover:bg-purple-500/10 hover:text-purple-200"
+                        onClick={() => openPortal()}
+                        disabled={portalPending}
+                      >
+                        {portalPending
+                          ? <Loader2 className="w-4 h-4 animate-spin" />
+                          : <><ExternalLink className="w-3.5 h-3.5 mr-1.5" /> Manage</>}
+                      </Button>
+                    </div>
+                  )}
+
+                  <DeleteAccountCard />
+              </div>
             )}
           </TabsContent>
         </Tabs>
