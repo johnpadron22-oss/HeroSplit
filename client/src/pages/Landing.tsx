@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Zap, TrendingUp, Flame, Trophy, Lock, ChevronDown } from "lucide-react";
 import { MagicLinkModal } from "@/components/MagicLinkModal";
 import { cn } from "@/lib/utils";
+import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -46,8 +47,8 @@ function AppMockup() {
 
         {/* App header */}
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
-          <div className="text-sm font-display font-black italic tracking-tighter">
-            <span className="text-cyan-400">HERO</span><span className="text-white">SPLIT</span>
+          <div>
+            <HeroSplitWordmark height={14} />
           </div>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
@@ -149,10 +150,7 @@ export default function Landing() {
       ══════════════════════════════════════════════ */}
       <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="text-xl font-display font-black tracking-tighter italic">
-            <span className="text-hero">HERO</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={22} />
           <div className="flex items-center gap-3">
             <a href="#pricing" className="hidden md:block text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
             <Button
@@ -183,10 +181,10 @@ export default function Landing() {
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">The Fitness RPG</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-display font-black tracking-tight leading-[1.05] mb-6">
+            <motion.h1 variants={fadeUp} className="font-poster text-6xl md:text-7xl font-extrabold uppercase tracking-wide leading-[0.9] mb-6">
               Train Like Your<br />
               <span className="text-hero">
-                Favorite Hero.
+                Favorite Hero
               </span>
             </motion.h1>
 
@@ -218,7 +216,7 @@ export default function Landing() {
                 { value: "Free", label: "To Start" },
               ].map((s) => (
                 <div key={s.label}>
-                  <span className="text-xl font-display font-black text-white">{s.value}</span>
+                  <span className="text-2xl font-poster font-extrabold text-white tabular-nums">{s.value}</span>
                   <span className="text-sm text-muted-foreground ml-1.5">{s.label}</span>
                 </div>
               ))}
@@ -250,7 +248,7 @@ export default function Landing() {
             className="text-center mb-8"
           >
             <motion.p variants={fadeUp} className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">How it works</motion.p>
-            <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-display font-black">Three steps to your first session</motion.h2>
+            <motion.h2 variants={fadeUp} className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Three steps to your first session</motion.h2>
           </motion.div>
 
           <div className="flex flex-wrap justify-center gap-6">
@@ -259,30 +257,27 @@ export default function Landing() {
                 step: "01",
                 title: "Choose Your Path",
                 desc: "Sign up with your email in seconds. Pick Hero or Villain. Choose your archetype — Dark Vigilante, Thunder Giant, Void Sorcerer, and more.",
-                // Gym floor / equipment — establishes the setting
                 image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop",
-                borderColor: "#22d3ee",
-                effectBgColor: "#22d3ee",
-                hoverTextColor: "#09090b",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
+                hoverTextColor: "#f5f5f5",
               },
               {
                 step: "02",
                 title: "Train & Earn XP",
                 desc: "Log real weights, reps, and sets. Every completed set earns XP. Watch your rank climb from F to D to C to B to A to S to SS to SSS.",
-                // Person lifting / intense training
                 image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&auto=format&fit=crop",
-                borderColor: "#fbbf24",
-                effectBgColor: "#fbbf24",
-                hoverTextColor: "#09090b",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
+                hoverTextColor: "#f5f5f5",
               },
               {
                 step: "03",
                 title: "Level Up & Loot",
                 desc: "Finish a workout and get a loot drop — Common, Rare, Epic, or Legendary. Build your streak. Progress through Foundation, Blueprint, Nemesis.",
-                // Athletic achievement / celebration
                 image: "https://images.unsplash.com/photo-1549476464-37392f717541?w=600&auto=format&fit=crop",
-                borderColor: "#a855f7",
-                effectBgColor: "#a855f7",
+                borderColor: "rgba(255,255,255,0.1)",
+                effectBgColor: "rgba(255,255,255,0.04)",
                 hoverTextColor: "#f5f5f5",
               },
             ].map((item, i) => (
@@ -319,7 +314,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Progressive system</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">Built to scale with you</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Built to scale with you</h2>
             <p className="text-muted-foreground mt-3 max-w-md mx-auto">Start where you are. Every tier uses <strong className="text-foreground">double progression</strong> — add reps, then add weight. No guesswork.</p>
           </div>
 
@@ -421,7 +416,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Everything included</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">The full system</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">The full system</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -487,7 +482,7 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-8">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Pricing</p>
-            <h2 className="text-3xl md:text-4xl font-display font-black">Simple. No tricks.</h2>
+            <h2 className="font-poster text-4xl md:text-5xl font-extrabold uppercase tracking-wide">Simple. No tricks.</h2>
             <p className="text-muted-foreground mt-3">Start free. Unlock everything for less than a protein bar a week.</p>
 
             {/* Toggle */}
@@ -514,7 +509,7 @@ export default function Landing() {
             <div className="p-8 rounded-2xl border border-white/10 bg-card">
               <div className="mb-6">
                 <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2">Free</div>
-                <div className="text-5xl font-display font-black mb-1">$0</div>
+                <div className="text-6xl font-poster font-extrabold mb-1 tabular-nums">$0</div>
                 <div className="text-sm text-muted-foreground">forever</div>
               </div>
               <Button
@@ -554,7 +549,7 @@ export default function Landing() {
                     </div>
                   )}
                 </div>
-                <div className="text-5xl font-display font-black mb-1">
+                <div className="text-6xl font-poster font-extrabold mb-1 tabular-nums">
                   {billingPlan === "annual" ? "$39.99" : "$4.99"}
                 </div>
                 <div className="text-sm text-muted-foreground mb-6">
@@ -604,8 +599,8 @@ export default function Landing() {
             viewport={{ once: true, margin: "-60px" }}
           >
             <motion.div variants={fadeUp} className="text-6xl mb-6">⚔️</motion.div>
-            <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-display font-black mb-4">
-              Your next PR is waiting.
+            <motion.h2 variants={fadeUp} className="font-poster text-5xl md:text-6xl font-extrabold uppercase tracking-wide mb-4">
+              Your next PR is waiting
             </motion.h2>
             <motion.p variants={fadeUp} className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
               Join free. Pick your archetype. Log your first session in under 2 minutes.
@@ -627,10 +622,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-sm font-display font-black italic">
-            <span className="text-hero">HERO</span>
-            <span className="text-foreground">SPLIT</span>
-          </div>
+          <HeroSplitWordmark height={16} />
           <p className="text-xs text-muted-foreground">© 2026 HeroSplit. Built for those who train.</p>
           <div className="flex gap-4 text-xs text-muted-foreground">
             <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>

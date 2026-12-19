@@ -184,7 +184,7 @@ export default function WorkoutView() {
         <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center gap-6">
           <div className="text-6xl">{workout.avatarEmoji ?? "🔒"}</div>
           <div className="space-y-2">
-            <h1 className="text-3xl font-display font-black">{workout.name}</h1>
+            <h1 className="font-poster text-4xl font-extrabold uppercase tracking-wide">{workout.name}</h1>
             <p className="text-muted-foreground text-sm max-w-xs mx-auto">
               This workout is part of the Pro tier. Unlock it to start training.
             </p>
@@ -338,7 +338,7 @@ export default function WorkoutView() {
             <div className={cn("text-xs font-mono uppercase tracking-widest", accentClass)}>
               {workout.difficulty}
             </div>
-            <h1 className="text-3xl font-display font-black leading-tight">{workout.name}</h1>
+            <h1 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-[0.92]">{workout.name}</h1>
             <p className="text-muted-foreground text-sm max-w-md mx-auto">{workout.description}</p>
           </div>
 
@@ -350,7 +350,7 @@ export default function WorkoutView() {
               { label: "XP Available", value: `~${exercises.reduce((s, e) => s + parseSetCount(e.sets) * 25, 0)}` },
             ].map(({ label, value }) => (
               <div key={label} className="bg-card border border-white/5 rounded-xl p-3 text-center">
-                <div className="text-xl font-bold font-display tabular-nums">{value}</div>
+                <div className="text-2xl font-poster font-extrabold tabular-nums">{value}</div>
                 <div className="text-[10px] text-muted-foreground uppercase tracking-wider mt-0.5">{label}</div>
               </div>
             ))}
@@ -544,7 +544,7 @@ export default function WorkoutView() {
           transition={{ delay: 0.25 }}
           className="text-center mb-6"
         >
-          <h1 className="text-4xl font-display font-black">Battle Complete!</h1>
+          <h1 className="font-poster text-5xl font-extrabold uppercase tracking-wide">Battle Complete</h1>
           <p className="text-muted-foreground text-sm mt-1">{workout.name}</p>
         </motion.div>
 
@@ -580,7 +580,7 @@ export default function WorkoutView() {
             ].map(({ icon, label, value }) => (
               <div key={label} className="bg-white/5 rounded-xl p-3 text-center">
                 <div className={cn("flex justify-center mb-1", accentClass)}>{icon}</div>
-                <div className="text-xl font-display font-bold tabular-nums">{value}</div>
+                <div className="text-2xl font-poster font-extrabold tabular-nums">{value}</div>
                 <div className="text-[9px] text-muted-foreground uppercase tracking-wider mt-0.5">{label}</div>
               </div>
             ))}
@@ -686,7 +686,7 @@ export default function WorkoutView() {
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="text-5xl font-display font-black tabular-nums">{restRemaining}</div>
+              <div className="text-6xl font-poster font-extrabold tabular-nums">{restRemaining}</div>
               <div className="text-xs text-muted-foreground uppercase tracking-widest">seconds</div>
             </div>
           </div>
@@ -694,7 +694,7 @@ export default function WorkoutView() {
           {/* What's coming up */}
           <div className="text-center space-y-1">
             <div className="text-xs text-muted-foreground uppercase tracking-widest">Next up</div>
-            <div className="text-xl font-bold">{currentEx?.name}</div>
+            <div className="font-poster text-2xl font-extrabold uppercase tracking-wide">{currentEx?.name}</div>
             <div className={cn("text-sm font-mono", accentClass)}>
               Set {setIndex + 1} of {totalSets}
             </div>
@@ -776,7 +776,7 @@ export default function WorkoutView() {
                   <div className={cn("text-xs font-mono uppercase tracking-widest mb-1", accentClass)}>
                     Set {setIndex + 1} of {totalSets}
                   </div>
-                  <h2 className="text-2xl font-display font-black leading-tight">
+                  <h2 className="font-poster text-3xl font-extrabold uppercase tracking-wide leading-[0.95]">
                     {currentEx.name}
                   </h2>
                 </div>
