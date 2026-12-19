@@ -452,7 +452,7 @@ export default function Landing() {
                 <div className="flex items-start justify-between mb-5">
                   <div>
                     <div className="text-3xl mb-2">{tier.emoji}</div>
-                    <div className={cn("text-lg font-display font-black", tier.accentColor)}>{tier.tier} Series</div>
+                    <div className={cn("font-poster text-xl font-extrabold uppercase tracking-wide", tier.accentColor)}>{tier.tier} Series</div>
                     <div className="text-xs text-muted-foreground">{tier.level}</div>
                   </div>
                   <div className={cn("text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded border", tier.badgeColor)}>
@@ -538,7 +538,7 @@ export default function Landing() {
                 className={cn("p-6 rounded-2xl bg-white/[0.02] border hover:bg-white/[0.04] transition-colors", f.color)}
               >
                 <div className="text-3xl mb-3">{f.emoji}</div>
-                <h3 className="font-display font-black text-base mb-2">{f.title}</h3>
+                <h3 className="font-poster font-extrabold uppercase tracking-wide text-base mb-2">{f.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
               </motion.div>
             ))}

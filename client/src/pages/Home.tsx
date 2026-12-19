@@ -450,7 +450,7 @@ export default function Home() {
               <div className="flex flex-col items-center justify-center py-20 text-center space-y-5 max-w-sm mx-auto">
                 <div className="text-6xl">⚔️</div>
                 <div>
-                  <h3 className="text-xl font-display font-black mb-2">No sessions yet</h3>
+                  <h3 className="font-poster text-2xl font-extrabold uppercase tracking-wide mb-2">No sessions yet</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Complete your first workout to start earning XP, building your streak, and seeing your history here.
                   </p>
@@ -471,7 +471,7 @@ export default function Home() {
                         <div className="flex items-center gap-3">
                           <span className="text-2xl">{rec.emoji}</span>
                           <div>
-                            <div className={cn("font-display font-black text-sm", rec.color)}>{rec.tier} Series</div>
+                            <div className={cn("font-poster font-extrabold uppercase tracking-wide text-sm", rec.color)}>{rec.tier} Series</div>
                             <div className="text-xs text-muted-foreground">{rec.desc}</div>
                           </div>
                         </div>
