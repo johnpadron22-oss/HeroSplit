@@ -3,6 +3,7 @@ import { Switch, Route, Redirect } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
+import { hasPendingAnswers } from "@/features/onboarding/store";
 import { PrivacyModeProvider } from "@/contexts/privacy-mode";
 import { Loader2 } from "lucide-react";
 
@@ -37,7 +38,7 @@ function Router() {
     <Suspense fallback={<PageLoader />}>
       <Switch>
         <Route path="/onboarding">
-          {isAuthenticated ? <Onboarding /> : <Onboarding />}
+          <Onboarding />
         </Route>
 
         <Route path="/landing">
@@ -45,7 +46,8 @@ function Router() {
         </Route>
 
         <Route path="/">
-          {isAuthenticated ? <Home /> : <Redirect to="/onboarding" />}
+          {/* A sign-in link can land here; finish saving the quiz first. */}
+          {!isAuthenticated || hasPendingAnswers() ? <Redirect to="/onboarding" /> : <Home />}
         </Route>
 
         <Route path="/workout/:slug">
