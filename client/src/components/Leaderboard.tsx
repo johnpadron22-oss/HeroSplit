@@ -45,7 +45,7 @@ export function Leaderboard() {
 
       {/* Header */}
       <div className="text-center space-y-1">
-        <h2 className={cn("text-2xl font-display font-black", isVillain ? "text-purple-400" : "text-cyan-400")}>
+        <h2 className={cn("font-poster text-3xl font-extrabold uppercase tracking-wide", isVillain ? "text-purple-400" : "text-cyan-400")}>
           {isVillain ? "Villain" : "Hero"} Rankings
         </h2>
         <p className="text-xs text-muted-foreground">Weekly XP · resets every Monday</p>

@@ -55,7 +55,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
             <Crown className="w-7 h-7" style={{ color: "#c084fc" }} />
           </div>
           <div>
-            <h2 className="text-2xl font-display font-black" style={{ color: "#f5f0e8" }}>
+            <h2 className="font-poster text-3xl font-extrabold uppercase tracking-wide" style={{ color: "#f5f0e8" }}>
               Unlock Villain Mode
             </h2>
             <p className="text-sm mt-1" style={{ color: "#a8a09a" }}>
@@ -138,7 +138,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
                 </div>
               </div>
               <div className="text-sm font-bold mt-1" style={{ color: "#f5f0e8" }}>Annual</div>
-              <div className="text-xl font-display font-black tabular-nums" style={{ color: "#f5f0e8" }}>$39.99</div>
+              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>$39.99</div>
               <div className="text-[10px]" style={{ color: "#a8a09a" }}>per year · $3.33/mo</div>
             </button>
 
@@ -152,7 +152,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
               }}
             >
               <div className="text-sm font-bold" style={{ color: "#f5f0e8" }}>Monthly</div>
-              <div className="text-xl font-display font-black tabular-nums" style={{ color: "#f5f0e8" }}>$4.99</div>
+              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>$4.99</div>
               <div className="text-[10px]" style={{ color: "#a8a09a" }}>per month</div>
             </button>
           </div>

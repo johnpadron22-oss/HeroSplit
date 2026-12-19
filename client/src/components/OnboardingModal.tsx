@@ -240,7 +240,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
             >
               <div className="text-6xl">⚡</div>
               <div className="space-y-3">
-                <h2 className="text-3xl font-display font-black tracking-tight leading-tight">
+                <h2 className="font-poster text-4xl font-extrabold uppercase tracking-wide leading-[0.95]">
                   Build the physique<br />
                   <span className="text-muted-foreground">you've been putting off.</span>
                 </h2>
@@ -420,7 +420,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                   Your Plan
                 </div>
                 <div className="text-5xl">{plan.emoji}</div>
-                <h2 className="text-2xl font-display font-black mt-2">{plan.name}</h2>
+                <h2 className="font-poster text-3xl font-extrabold uppercase tracking-wide mt-2">{plan.name}</h2>
                 <div className="text-xs font-mono text-muted-foreground">{plan.series} · {plan.daysPerWeek}</div>
               </div>
 
@@ -490,7 +490,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                 <div className="mx-auto w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-3">
                   <Crown className="w-6 h-6 text-purple-400" />
                 </div>
-                <h2 className="text-xl font-display font-black">Unlock Pro</h2>
+                <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Unlock Pro</h2>
                 <p className="text-xs text-muted-foreground">Get {plan?.name ?? "your program"} + 35 more elite programs</p>
               </div>
 
@@ -576,7 +576,7 @@ function StepHeader({
         />
       </div>
       <div className="pt-2">
-        <h2 className="text-xl font-display font-black">{title}</h2>
+        <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">{title}</h2>
         <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
       </div>
     </div>
@@ -621,7 +621,7 @@ function ProPlanCard({
         </div>
       )}
       <div className="text-sm font-bold mt-1">{label}</div>
-      <div className="text-xl font-display font-black">{price}</div>
+      <div className="text-2xl font-poster font-extrabold tabular-nums">{price}</div>
       <div className="text-[10px] text-muted-foreground">{sub}</div>
     </button>
   );
