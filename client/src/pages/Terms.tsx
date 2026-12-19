@@ -11,7 +11,7 @@ export default function Terms() {
         </Link>
 
         <div className="mb-10">
-          <h1 className="text-3xl font-display font-black mb-2">
+          <h1 className="font-poster text-4xl font-extrabold uppercase tracking-wide mb-2">
             <span className="text-hero">HERO</span>SPLIT — Terms of Service
           </h1>
           <p className="text-sm text-muted-foreground">Effective date: November 4, 2026</p>
