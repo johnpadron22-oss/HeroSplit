@@ -1,3 +1,4 @@
+import { inPlayApp } from "@/lib/playApp";
 import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useWorkouts, useUserProgress, useManageBilling } from "@/hooks/use-workouts";
@@ -108,7 +109,7 @@ export default function Home() {
       <CommandMenu
         isPro={isPro}
         onNavigate={setActiveTab}
-        onUpgrade={() => setShowPaywall(true)}
+        onUpgrade={inPlayApp ? undefined : () => setShowPaywall(true)}
       />
 
       {/* Header — Detail 14: safe-top handles notch clearance; h-16 + padding = comfortable hit area */}
@@ -309,7 +310,7 @@ export default function Home() {
               </span>
             </div>
 
-            {!isPro && (
+            {!isPro && !inPlayApp && (
               <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-purple-900/40 to-background border border-purple-500/30 flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-white mb-1">Unlock Anime Mode</h3>
@@ -360,7 +361,7 @@ export default function Home() {
               </span>
             </div>
 
-            {!isPro && (
+            {!isPro && !inPlayApp && (
               <div className="mb-8 p-6 rounded-2xl bg-gradient-to-r from-purple-900/40 to-background border border-purple-500/30 flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold text-white mb-1">Unlock Villain Mode</h3>
@@ -776,7 +777,7 @@ export default function Home() {
             {!loadingProgress && (
               <div className="space-y-4">
                   {/* Subscription management — Pro users only */}
-                  {isPro && progress?.subscription?.stripeCustomerId && (
+                  {!inPlayApp && isPro && progress?.subscription?.stripeCustomerId && (
                     <div className="bg-card border border-purple-500/20 p-5 rounded-2xl flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">

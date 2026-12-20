@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as theme_color in client/public/manifest.json -->
+    <color name="brandBackground">#040710</color>
+</resources>
