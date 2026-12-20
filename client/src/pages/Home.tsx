@@ -279,9 +279,10 @@ export default function Home() {
               <WorkoutGridSkeleton count={6} />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {heroWorkouts.map((workout) => (
+                {heroWorkouts.map((workout, i) => (
                   <WorkoutCard
                     key={workout.id}
+                    index={i}
                     workout={workout}
                     isLocked={workout.isPro && !isPro}
                     onUnlock={() => setShowPaywall(true)}
@@ -330,9 +331,10 @@ export default function Home() {
               <WorkoutGridSkeleton count={6} />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {animeWorkouts.map((workout) => (
+                {animeWorkouts.map((workout, i) => (
                   <WorkoutCard
                     key={workout.id}
+                    index={i}
                     workout={workout}
                     isLocked={!isPro}
                     onUnlock={() => setShowPaywall(true)}
@@ -381,9 +383,10 @@ export default function Home() {
               <WorkoutGridSkeleton count={6} />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {villainWorkouts.map((workout) => (
+                {villainWorkouts.map((workout, i) => (
                   <WorkoutCard
                     key={workout.id}
+                    index={i}
                     workout={workout}
                     isLocked={!isPro}
                     onUnlock={() => setShowPaywall(true)}

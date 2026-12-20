@@ -11,6 +11,8 @@ interface WorkoutCardProps {
   isLocked?: boolean;
   onUnlock?: () => void;
   experienceLevel?: "beginner" | "intermediate" | "advanced" | "veteran";
+  /** Position in its grid — drives a staggered entrance (reel #37). */
+  index?: number;
 }
 
 const DIFFICULTY_ORDER = ["Beginner", "Intermediate", "Advanced", "Elite Level"];
@@ -23,7 +25,7 @@ function isTooAdvanced(difficulty: string, level?: string): boolean {
   return false;
 }
 
-export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLevel }: WorkoutCardProps) {
+export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLevel, index = 0 }: WorkoutCardProps) {
   const isVillain = workout.type === "villain" || workout.type === "anime";
   const showWarning = isTooAdvanced(workout.difficulty, experienceLevel);
   const prefetch = usePrefetchWorkout();
@@ -42,10 +44,10 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={shouldReduce ? {} : { y: -4 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.3, delay: shouldReduce ? 0 : Math.min(index, 11) * 0.05 }}
       // Detail 7: pre-fetch the workout program as soon as the user hovers
       onHoverStart={() => !isLocked && prefetch(workout.slug)}
       className="group relative flex flex-col overflow-hidden rounded-[26px] bg-card transition-shadow"

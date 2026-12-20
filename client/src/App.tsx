@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import { PrivacyModeProvider } from "@/contexts/privacy-mode";
-import { Loader2 } from "lucide-react";
+import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 
 // Lazy-loaded pages — each becomes its own JS chunk, keeping the
 // initial bundle small. The loading fallback is the same spinner
@@ -22,8 +22,11 @@ const NotFound           = lazy(() => import("@/pages/not-found"));
 
 function PageLoader() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+    <div className="min-h-screen bg-background bg-halftone flex flex-col items-center justify-center gap-5">
+      <HeroSplitWordmark height={30} className="animate-pulse motion-reduce:animate-none" />
+      <div className="h-1 w-24 overflow-hidden rounded-full bg-white/5">
+        <div className="h-full w-1/2 rounded-full bg-hero animate-loader-sweep motion-reduce:animate-none motion-reduce:w-full" />
+      </div>
     </div>
   );
 }
