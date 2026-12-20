@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from the environment (see ../build-release.sh); never commit keys or passwords.
+def keystore = System.getenv('HS_KEYSTORE')
+
+android {
+    namespace 'com.herosplit.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.herosplit.app'
+        minSdk 23
+        targetSdk 36
+        versionCode 1   // raise by 1 for every upload to Play
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        if (keystore) {
+            release {
+                storeFile file(keystore)
+                storePassword System.getenv('HS_STORE_PASSWORD')
+                keyAlias System.getenv('HS_KEY_ALIAS')
+                keyPassword System.getenv('HS_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystore) signingConfig signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.2'
+}

@@ -1,3 +1,4 @@
+import { inPlayApp } from "@/lib/playApp";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { AlertTriangle, ArrowRight, Activity, Clock, Lock } from "lucide-react";
@@ -138,7 +139,11 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
         </div>
 
         {/* CTA — Detail 13: min 44px tap target for gym use */}
-        {isLocked ? (
+        {isLocked && inPlayApp ? (
+          <p className="flex h-[52px] w-full items-center justify-center rounded-xl border border-white/10 text-sm font-extrabold uppercase tracking-wide text-muted-foreground">
+            Pro workout
+          </p>
+        ) : isLocked ? (
           <Button
             onClick={onUnlock}
             className={cn(

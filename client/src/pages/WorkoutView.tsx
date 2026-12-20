@@ -1,3 +1,4 @@
+import { inPlayApp } from "@/lib/playApp";
 import { useEffect, useRef, useState } from "react";
 import { useRoute, Link } from "wouter";
 import { useWorkout, useCreateLog, useIsPro } from "@/hooks/use-workouts";
@@ -186,17 +187,19 @@ export default function WorkoutView() {
           <div className="space-y-2">
             <h1 className="font-poster text-4xl font-extrabold uppercase tracking-wide">{workout.name}</h1>
             <p className="text-muted-foreground text-sm max-w-xs mx-auto">
-              This workout is part of the Pro tier. Unlock it to start training.
+              {inPlayApp ? "This workout is part of the Pro tier." : "This workout is part of the Pro tier. Unlock it to start training."}
             </p>
           </div>
           <div className="flex flex-col gap-3 w-full max-w-xs">
-            <Button
-              size="lg"
-              className="h-13 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-bold"
-              onClick={() => setShowPaywall(true)}
-            >
-              Unlock Pro
-            </Button>
+            {!inPlayApp && (
+              <Button
+                size="lg"
+                className="h-13 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-bold"
+                onClick={() => setShowPaywall(true)}
+              >
+                Unlock Pro
+              </Button>
+            )}
             <Link href="/">
               <Button variant="ghost" className="w-full">← Back to workouts</Button>
             </Link>

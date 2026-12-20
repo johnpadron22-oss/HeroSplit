@@ -1,3 +1,4 @@
+import { inPlayApp } from "@/lib/playApp";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { InfoCard } from "@/components/ui/info-card";
@@ -152,7 +153,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <HeroSplitWordmark height={22} />
           <div className="flex items-center gap-3">
-            <a href="#pricing" className="hidden md:block text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+            {!inPlayApp && <a href="#pricing" className="hidden md:block text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</a>}
             <Button
               size="sm"
               className="rounded-full px-5 bg-white text-black hover:bg-gray-200 font-semibold"
@@ -200,11 +201,13 @@ export default function Landing() {
               >
                 Start for Free <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
-              <a href="#pricing">
-                <Button variant="ghost" size="lg" className="h-13 px-8 rounded-full text-base hover:bg-white/5 w-full sm:w-auto">
-                  See Plans <ChevronDown className="ml-1 w-4 h-4" />
-                </Button>
-              </a>
+              {!inPlayApp && (
+                <a href="#pricing">
+                  <Button variant="ghost" size="lg" className="h-13 px-8 rounded-full text-base hover:bg-white/5 w-full sm:w-auto">
+                    See Plans <ChevronDown className="ml-1 w-4 h-4" />
+                  </Button>
+                </a>
+              )}
             </motion.div>
 
             {/* Mini stats */}
@@ -478,6 +481,7 @@ export default function Landing() {
       {/* ══════════════════════════════════════════════
           PRICING
       ══════════════════════════════════════════════ */}
+      {!inPlayApp && (
       <section id="pricing" className="border-t border-white/5 py-12 bg-white/[0.01]">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-8">
@@ -586,6 +590,7 @@ export default function Landing() {
           </p>
         </div>
       </section>
+      )}
 
       {/* ══════════════════════════════════════════════
           FINAL CTA
@@ -625,7 +630,7 @@ export default function Landing() {
           <HeroSplitWordmark height={16} />
           <p className="text-xs text-muted-foreground">© 2026 HeroSplit. Built for those who train.</p>
           <div className="flex gap-4 text-xs text-muted-foreground">
-            <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>
+            {!inPlayApp && <a href="#pricing" className="hover:text-foreground transition-colors">Pricing</a>}
             <a href="/terms" className="hover:text-foreground transition-colors">Terms</a>
             <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>
             <button onClick={() => setShowAuthModal(true)} className="hover:text-foreground transition-colors">Sign In</button>

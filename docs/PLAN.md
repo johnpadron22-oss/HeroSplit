@@ -38,6 +38,7 @@ Apple and usually Google require in-app purchase for digital subscriptions bough
 - **A:** hide upgrade buttons inside the Capacitor app; users subscribe on the web and Pro unlocks on sign-in.
 - **B:** Apple/Google in-app purchase in the app, verified server-side into `user_subscriptions`; Stripe stays for web.
 - **Done when:** the owner picks A or B and it is built and tested.
+- **2026-12-19:** A is built for Android (the Play app hides prices, upgrade and billing controls; see `client/src/lib/playApp.ts`). Still to test on a real phone; iOS not decided.
 
 ## Step 4 — App store release (Capacitor)
 Needs the owner's Mac (Xcode) and Android Studio, plus Apple Developer ($99/yr) and Google Play ($25) accounts.
@@ -48,6 +49,8 @@ Needs the owner's Mac (Xcode) and Android Studio, plus Apple Developer ($99/yr) 
 5. TestFlight + Play internal testing with the beta group.
 6. Submit for review only after the owner says yes.
 - **Done when:** both apps are approved and live.
+- **Android (decided 2026-12-19):** ships as a Trusted Web Activity from `twa/`, not the Capacitor `android/` project. Build the upload file with `twa/build-release.sh <keystore>`. After the first upload, add Play's app-signing SHA-256 to `client/public/.well-known/assetlinks.json`.
+- **Date:** the Play account is personal, so production needs a closed test with 12+ testers for 14 days first; a public release by Dec 31 is not possible.
 
 ## Parallel review (after Step 2, before Step 4)
 Run at the same time on the finished branch: security review, phone-screenshot QA, cost check. Review only, no building.
