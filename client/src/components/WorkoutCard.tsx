@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, CalendarDays, Clock, Lock } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
+import { isTooAdvanced } from "@/lib/difficulty";
 import { CharacterEmblem } from "@/components/CharacterEmblem";
 
 interface WorkoutCardProps {
@@ -17,16 +18,6 @@ interface WorkoutCardProps {
 // Dark text on every accent: white on --villain is only 4.2:1, --background is 4.9:1.
 const CTA_CLASS =
   "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide text-background transition-transform active:scale-[0.98]";
-
-const DIFFICULTY_ORDER = ["Beginner", "Intermediate", "Advanced", "Elite Level"];
-
-function isTooAdvanced(difficulty: string, level?: string): boolean {
-  if (!level || level === "advanced" || level === "veteran") return false;
-  const diffIdx = DIFFICULTY_ORDER.indexOf(difficulty);
-  if (level === "beginner") return diffIdx >= 2; // warn on Advanced+
-  if (level === "intermediate") return diffIdx >= 3; // warn on Elite only
-  return false;
-}
 
 // "4-day split" when the description states it, otherwise the exercise count.
 function splitLabel({ description, exerciseCount }: Workout): string | null {
