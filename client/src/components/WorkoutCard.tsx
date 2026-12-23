@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
 import { isTooAdvanced } from "@/lib/difficulty";
-import { CharacterEmblem } from "@/components/CharacterEmblem";
+import { EmblemPanel } from "@/components/CharacterEmblem";
 
 interface WorkoutCardProps {
   workout: Workout;
@@ -51,26 +51,13 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-lg"
       style={{ borderColor: `hsl(${accent} / 0.35)` }}
     >
-      {/* ── Ink emblem panel: flat accent, halftone, one character mark, slanted edge ── */}
-      <div
-        className="relative h-56 shrink-0 text-background"
-        style={{ background: `hsl(${accent})`, clipPath: "polygon(0 0, 100% 0, 100% 80%, 0 100%)" }}
+      <EmblemPanel
+        slug={workout.slug}
+        name={workout.name}
+        accent={accent}
+        className="h-56"
+        emblemClassName="right-3 size-[12.5rem]"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage: "radial-gradient(hsl(var(--background)) 2.6px, transparent 3px)",
-            backgroundSize: "11px 11px",
-            WebkitMaskImage: "linear-gradient(200deg, transparent 45%, #000)",
-            maskImage: "linear-gradient(200deg, transparent 45%, #000)",
-          }}
-        />
-        <CharacterEmblem
-          slug={workout.slug}
-          name={workout.name}
-          className="pointer-events-none absolute right-3 top-0 size-[12.5rem]"
-        />
         <div className="absolute left-4 top-4 flex flex-col items-start gap-2 text-xs font-bold text-foreground">
           <span
             className="inline-flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5"
@@ -85,7 +72,7 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
             </span>
           )}
         </div>
-      </div>
+      </EmblemPanel>
 
       {/* ── Body ── */}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
