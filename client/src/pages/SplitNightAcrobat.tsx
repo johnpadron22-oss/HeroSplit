@@ -127,7 +127,7 @@ export default function SplitNightAcrobat() {
           <h2 className="font-poster text-lg font-extrabold uppercase tracking-wide text-muted-foreground">Other Free Programs</h2>
           <div className="flex flex-col gap-2">
             <Link href="/splits/agile-climber" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              🧗 Agile Climber — Upper/Lower athletic split →
+              🧗 Web-Slinger — Upper/Lower athletic split →
             </Link>
             <Link href="/splits/solar-sentinel" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               ☀️ Solar Sentinel — Push/Pull/Lower hypertrophy →

@@ -62,6 +62,19 @@ const EMBLEMS: Record<string, ReactNode> = {
       <path d="M30 157h42l-9 25H34zM86 157h86l-4 25H77z" />
     </>
   ),
+  "shield-soldier": (
+    <path
+      fillRule="evenodd"
+      d="M100 22 C149 22 178 53 178 96 C178 139 149 167 100 185 C51 167 22 139 22 96 C22 53 51 22 100 22Z M100 54 L113 90 151 100 113 110 100 148 87 110 49 100 87 90Z"
+    />
+  ),
+  "feral-brawler": (
+    <>
+      <path d="M150 28 C154 40 146 58 116 102 C92 138 76 156 62 172 C68 154 74 138 98 104 C126 60 144 40 150 28Z" transform="translate(-46 8)" />
+      <path d="M150 28 C154 40 146 58 116 102 C92 138 76 156 62 172 C68 154 74 138 98 104 C126 60 144 40 150 28Z" />
+      <path d="M150 28 C154 40 146 58 116 102 C92 138 76 156 62 172 C68 154 74 138 98 104 C126 60 144 40 150 28Z" transform="translate(46 -8)" />
+    </>
+  ),
 };
 
 /** Character mark for a workout; characters without artwork yet get their initial. */

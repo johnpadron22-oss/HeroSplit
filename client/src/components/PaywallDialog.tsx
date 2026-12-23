@@ -12,8 +12,8 @@ interface PaywallDialogProps {
 
 const FREE_SPLITS = [
   { name: "Night Acrobat",  emoji: "🦅", focus: "Bodyweight · Agility" },
-  { name: "Night Detective", emoji: "🔍", focus: "Full body · Conditioning" },
-  { name: "Agile Climber",  emoji: "🧗", focus: "Upper/Lower · Athletic" },
+  { name: "Caped Detective", emoji: "🔍", focus: "Full body · Conditioning" },
+  { name: "Web-Slinger",  emoji: "🧗", focus: "Upper/Lower · Athletic" },
   { name: "Solar Sentinel", emoji: "☀️", focus: "Push/Pull/Lower · Hypertrophy" },
 ];
 
