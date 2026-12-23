@@ -11,6 +11,7 @@ Already shipped: security hardening, 40 character programs (FREE 4 + Pro), muscl
 ## Step 1b — Ink emblem workout cards ✅ (owner request, 2026-12-23)
 - Workout cards use a flat accent panel, halftone and a one-color character mark (`CharacterEmblem.tsx`). Drawn so far: the FREE 4 and Banished Prince; every other character shows its initial until its mark is drawn.
 - **Done when:** phone + desktop screenshots of Home checked; `npm run check`, `npm test` and `npm run build` pass; Pro locking and buttons behave as before.
+- Landing page phone preview uses the same emblem panel and real catalog characters.
 
 ## Step 2 — Pre-launch checklist
 Go through each item; fix only what fails, one item per commit.

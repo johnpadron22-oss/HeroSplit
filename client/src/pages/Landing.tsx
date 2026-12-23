@@ -3,9 +3,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { InfoCard } from "@/components/ui/info-card";
 import { motion } from "framer-motion";
-import { ArrowRight, Zap, TrendingUp, Flame, Trophy, Lock, ChevronDown } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Zap, TrendingUp, Flame, Trophy, Lock, ChevronDown } from "lucide-react";
 import { MagicLinkModal } from "@/components/MagicLinkModal";
 import { cn } from "@/lib/utils";
+import { EmblemPanel } from "@/components/CharacterEmblem";
 import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
 
 const fadeUp = {
@@ -61,7 +62,7 @@ function AppMockup() {
         {/* Tab bar */}
         <div className="flex items-center gap-0.5 mx-3 my-2 p-0.5 bg-white/5 rounded-full">
           {[
-            { label: "Heroes",   active: true,  color: "bg-cyan-400 text-black" },
+            { label: "Heroes",   active: true,  color: "bg-foreground text-background" },
             { label: "Anime",    active: false, color: "" },
             { label: "Villains", active: false, color: "" },
             { label: "Progress", active: false, color: "" },
@@ -81,36 +82,47 @@ function AppMockup() {
         <div className="px-3 pb-3 space-y-2">
           {/* Section label */}
           <div className="flex items-center justify-between px-0.5">
-            <span className="text-[11px] font-display font-black text-cyan-400">Hero Workouts</span>
+            <span className="text-sm font-poster font-extrabold uppercase tracking-wide">Hero Workouts</span>
             <span className="text-[8px] font-mono uppercase tracking-widest text-white/30 border border-white/10 px-1.5 py-0.5 rounded">Free</span>
           </div>
 
-          {/* Workout cards — exact style as real WorkoutCard */}
-          {[
-            { emoji: "🦇", name: "Dark Vigilante",   sub: "Push · Foundation",  tier: "Foundation", tc: "text-cyan-400",   bc: "bg-cyan-500/10 border-cyan-500/20",   sets: "4×8–12", xp: "+25 XP" },
-            { emoji: "🌩️", name: "Thunder Giant",    sub: "Pull · Foundation",  tier: "Foundation", tc: "text-cyan-400",   bc: "bg-cyan-500/10 border-cyan-500/20",   sets: "4×8–12", xp: "+25 XP" },
-            { emoji: "💀", name: "Void Sorcerer",    sub: "PPL · Nemesis",      tier: "Nemesis",    tc: "text-purple-400", bc: "bg-purple-500/10 border-purple-500/20", sets: "5×5–8",  xp: "Pro", lock: true },
-          ].map((w) => (
-            <div key={w.name} className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-              <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-base shrink-0">
-                {w.emoji}
+          {/* Workout cards — small versions of WorkoutCard, same EmblemPanel */}
+          <div className="overflow-hidden rounded-2xl border bg-card" style={{ borderColor: "hsl(var(--hero) / 0.35)" }}>
+            <EmblemPanel slug="night-acrobat" name="Night Acrobat" accent="var(--hero)" className="h-28" emblemClassName="right-2 size-[6.25rem]">
+              <span className="absolute left-2.5 top-2.5 rounded-md bg-background px-1.5 py-1 text-[8px] font-bold text-foreground">Intermediate</span>
+            </EmblemPanel>
+            <div className="px-3 pb-3 pt-0.5">
+              <div className="font-poster text-xl font-extrabold uppercase leading-none tracking-wide">Night Acrobat</div>
+              <div className="mt-1.5 flex items-center gap-3 text-[9px] text-muted-foreground">
+                <span className="flex items-center gap-1"><Clock className="h-2.5 w-2.5" />55-70 min</span>
+                <span className="flex items-center gap-1"><CalendarDays className="h-2.5 w-2.5" />4-day split</span>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-bold text-white truncate">{w.name}</div>
-                <div className="text-[9px] text-white/40 mt-0.5">{w.sub}</div>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className={cn("text-[8px] font-bold px-1.5 py-0.5 rounded border", w.bc, w.tc)}>{w.tier}</span>
-                  <span className="text-[8px] text-white/30">{w.sets}</span>
-                </div>
-              </div>
-              <div className="shrink-0 flex flex-col items-end gap-1">
-                {w.lock
-                  ? <Lock className="w-3 h-3 text-white/20" />
-                  : <ArrowRight className="w-3 h-3 text-white/20" />}
-                <span className={cn("text-[8px] font-bold", w.lock ? "text-purple-400/60" : "text-yellow-400/80")}>{w.xp}</span>
+              <div className="mt-2.5 flex h-7 items-center justify-center gap-1.5 rounded-lg bg-hero text-[9px] font-extrabold uppercase tracking-wide text-background">
+                Start Workout <ArrowRight className="h-2.5 w-2.5" />
               </div>
             </div>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { slug: "solar-sentinel",  name: "Solar Sentinel",  accent: "var(--hero)",    split: "3-day split", pro: false },
+              { slug: "banished-prince", name: "Banished Prince", accent: "var(--villain)", split: "4-day split", pro: true },
+            ].map((w) => (
+              <div key={w.slug} className="overflow-hidden rounded-xl border bg-card" style={{ borderColor: `hsl(${w.accent} / 0.35)` }}>
+                <EmblemPanel slug={w.slug} name={w.name} accent={w.accent} className="h-20" emblemClassName="right-1 size-[4.5rem]">
+                  {w.pro && (
+                    <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-0.5 rounded bg-background px-1 py-0.5 text-[8px] font-bold text-foreground">
+                      <Lock className="h-2 w-2" /> Pro
+                    </span>
+                  )}
+                </EmblemPanel>
+                <div className="px-2 pb-2">
+                  <div className="truncate font-poster text-sm font-extrabold uppercase leading-none tracking-wide">{w.name}</div>
+                  <div className="mt-1 text-[8px] text-muted-foreground">{w.split}</div>
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* Loot drop — compact */}
           <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-yellow-500/30 bg-yellow-500/[0.06]">
