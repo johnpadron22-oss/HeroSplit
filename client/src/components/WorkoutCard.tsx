@@ -5,7 +5,8 @@ import { AlertTriangle, ArrowRight, CalendarDays, Clock, Lock } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
-import { CharacterEmblem } from "@/components/CharacterEmblem";
+import { isTooAdvanced } from "@/lib/difficulty";
+import { EmblemPanel } from "@/components/CharacterEmblem";
 import { decoderFor } from "@/lib/decoders";
 
 interface WorkoutCardProps {
@@ -18,16 +19,6 @@ interface WorkoutCardProps {
 // Dark text on every accent: white on --villain is only 4.2:1, --background is 4.9:1.
 const CTA_CLASS =
   "h-[52px] w-full rounded-xl text-sm font-extrabold uppercase tracking-wide text-background transition-transform active:scale-[0.98]";
-
-const DIFFICULTY_ORDER = ["Beginner", "Intermediate", "Advanced", "Elite Level"];
-
-function isTooAdvanced(difficulty: string, level?: string): boolean {
-  if (!level || level === "advanced" || level === "veteran") return false;
-  const diffIdx = DIFFICULTY_ORDER.indexOf(difficulty);
-  if (level === "beginner") return diffIdx >= 2; // warn on Advanced+
-  if (level === "intermediate") return diffIdx >= 3; // warn on Elite only
-  return false;
-}
 
 // "4-day split" when the description states it, otherwise the exercise count.
 function splitLabel({ description, exerciseCount }: Workout): string | null {
@@ -43,10 +34,11 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
   // Detail 11: interruptible animations — respect reduced-motion preference
   const shouldReduce = useReducedMotion();
 
-  // One accent per card = the tier (DESIGN 2+1). Gold is reserved as a state
-  // color = the tier, EXCEPT when the workout is too advanced for this user —
-  // then the whole card shifts to gold as an "elite / caution" signal. Tokens only.
-  const accent = showWarning ? "var(--gold)" : isVillain ? "var(--villain)" : "var(--hero)";
+  // One accent per card = hero or villain side (DESIGN 2+1). Gold is a state color: when the
+  // workout is too advanced for this user, only the difficulty badge and the
+  // warning box turn gold. Tokens only.
+  const accent = isVillain ? "var(--villain)" : "var(--hero)";
+
   const split = splitLabel(workout);
   const decoder = decoderFor(workout.slug);
 
@@ -61,35 +53,28 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-lg"
       style={{ borderColor: `hsl(${accent} / 0.35)` }}
     >
-      {/* ── Ink emblem panel: flat accent, halftone, one character mark, slanted edge ── */}
-      <div
-        className="relative h-56 shrink-0 text-background"
-        style={{ background: `hsl(${accent})`, clipPath: "polygon(0 0, 100% 0, 100% 80%, 0 100%)" }}
+      <EmblemPanel
+        slug={workout.slug}
+        name={workout.name}
+        accent={accent}
+        className="h-56"
+        emblemClassName="right-3 size-[12.5rem]"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage: "radial-gradient(hsl(var(--background)) 2.6px, transparent 3px)",
-            backgroundSize: "11px 11px",
-            WebkitMaskImage: "linear-gradient(200deg, transparent 45%, #000)",
-            maskImage: "linear-gradient(200deg, transparent 45%, #000)",
-          }}
-        />
-        <CharacterEmblem
-          slug={workout.slug}
-          name={workout.name}
-          className="pointer-events-none absolute right-3 top-0 size-[12.5rem]"
-        />
         <div className="absolute left-4 top-4 flex flex-col items-start gap-2 text-xs font-bold text-foreground">
-          <span className="rounded-lg bg-background px-2.5 py-1.5">{workout.difficulty}</span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5"
+            style={showWarning ? { color: "hsl(var(--gold))" } : undefined}
+          >
+            {showWarning && <AlertTriangle className="h-3 w-3" aria-hidden />}
+            {workout.difficulty}
+          </span>
           {isLocked && (
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5">
               <Lock className="h-3 w-3" aria-hidden /> Pro
             </span>
           )}
         </div>
-      </div>
+      </EmblemPanel>
 
       {/* ── Body ── */}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-3">

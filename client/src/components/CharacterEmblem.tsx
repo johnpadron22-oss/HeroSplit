@@ -1,3 +1,6 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
 interface CharacterEmblemProps {
   slug: string;
   name: string;
@@ -9,7 +12,7 @@ interface CharacterEmblemProps {
  * Original artwork: angular shapes and slanted cuts that match the H app icon.
  * Eyes and gaps are cut-outs (evenodd), so any background shows through.
  */
-const EMBLEMS: Record<string, React.ReactNode> = {
+const EMBLEMS: Record<string, ReactNode> = {
   "night-acrobat": (
     <>
       <path d="M64 0 56 66M132 0 124 66" stroke="currentColor" strokeWidth="5" />
@@ -91,5 +94,35 @@ export function CharacterEmblem({ slug, name, className }: CharacterEmblemProps)
         </text>
       )}
     </svg>
+  );
+}
+
+interface EmblemPanelProps extends CharacterEmblemProps {
+  /** Accent token, e.g. "var(--hero)". */
+  accent: string;
+  emblemClassName?: string;
+  children?: ReactNode;
+}
+
+/** Ink emblem panel: flat accent, halftone, one character mark, slanted edge. */
+export function EmblemPanel({ slug, name, accent, className, emblemClassName, children }: EmblemPanelProps) {
+  return (
+    <div
+      className={cn("relative shrink-0 text-background", className)}
+      style={{ background: `hsl(${accent})`, clipPath: "polygon(0 0, 100% 0, 100% 80%, 0 100%)" }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage: "radial-gradient(hsl(var(--background)) 2.6px, transparent 3px)",
+          backgroundSize: "11px 11px",
+          WebkitMaskImage: "linear-gradient(200deg, transparent 45%, #000)",
+          maskImage: "linear-gradient(200deg, transparent 45%, #000)",
+        }}
+      />
+      <CharacterEmblem slug={slug} name={name} className={cn("pointer-events-none absolute top-0", emblemClassName)} />
+      {children}
+    </div>
   );
 }
