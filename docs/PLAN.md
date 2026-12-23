@@ -8,6 +8,10 @@ Already shipped: security hardening, 40 character programs (FREE 4 + Pro), muscl
 - **Prompt (summary of the owner's text, 2026-12-07):** audit home, split list, split detail, workout log, progress/stats and paywall against 5A 2+1 color, 5B flat backgrounds (one named texture per flat screen), 5C A24 minimalism, 5D staggered motion + distinct loading phases, 5E type pairing + margins/grid, 5F designed stats. Rank by impact, fix **only the top 5**, defer the rest with reasons. Do not change polish 1–4 work, pricing, FREE/PAID tiers or onboarding order; verify them instead. No invented hex values, stats or URLs; no gated installs; no new animation library.
 - **Done when:** the prompt's own VERIFY list passes; phone + desktop screenshots before/after of every changed screen; `npm run check`, `npm test` and `npm run build` pass; polish 1–4 still work.
 
+## Step 1b — Ink emblem workout cards ✅ (owner request, 2026-12-23)
+- Workout cards use a flat accent panel, halftone and a one-color character mark (`CharacterEmblem.tsx`). Drawn so far: the FREE 4 and Banished Prince; every other character shows its initial until its mark is drawn.
+- **Done when:** phone + desktop screenshots of Home checked; `npm run check`, `npm test` and `npm run build` pass; Pro locking and buttons behave as before.
+
 ## Step 2 — Pre-launch checklist
 Go through each item; fix only what fails, one item per commit.
 
