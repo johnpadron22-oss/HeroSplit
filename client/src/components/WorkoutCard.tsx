@@ -33,10 +33,11 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
   // Detail 11: interruptible animations — respect reduced-motion preference
   const shouldReduce = useReducedMotion();
 
-  // One accent per card = the tier (DESIGN 2+1). Gold is reserved as a state
-  // color = the tier, EXCEPT when the workout is too advanced for this user —
-  // then the whole card shifts to gold as an "elite / caution" signal. Tokens only.
-  const accent = showWarning ? "var(--gold)" : isVillain ? "var(--villain)" : "var(--hero)";
+  // One accent per card = hero or villain side (DESIGN 2+1). Gold is a state color: when the
+  // workout is too advanced for this user, only the difficulty badge and the
+  // warning box turn gold. Tokens only.
+  const accent = isVillain ? "var(--villain)" : "var(--hero)";
+
   const split = splitLabel(workout);
 
   return (
@@ -71,7 +72,13 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
           className="pointer-events-none absolute right-3 top-0 size-[12.5rem]"
         />
         <div className="absolute left-4 top-4 flex flex-col items-start gap-2 text-xs font-bold text-foreground">
-          <span className="rounded-lg bg-background px-2.5 py-1.5">{workout.difficulty}</span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5"
+            style={showWarning ? { color: "hsl(var(--gold))" } : undefined}
+          >
+            {showWarning && <AlertTriangle className="h-3 w-3" aria-hidden />}
+            {workout.difficulty}
+          </span>
           {isLocked && (
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5">
               <Lock className="h-3 w-3" aria-hidden /> Pro
