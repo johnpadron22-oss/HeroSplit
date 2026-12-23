@@ -2,33 +2,36 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function WorkoutCardSkeleton() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-card shadow-lg flex flex-col p-6 space-y-4">
-      {/* emoji placeholder */}
-      <Skeleton className="absolute top-4 right-4 w-10 h-10 rounded-lg" />
+    <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-card shadow-lg">
+      {/* emblem panel, same slanted edge as WorkoutCard */}
+      <Skeleton
+        className="h-56 shrink-0 rounded-none"
+        style={{ clipPath: "polygon(0 0, 100% 0, 100% 80%, 0 100%)" }}
+      />
 
-      {/* difficulty + equipment row */}
-      <div className="flex items-center gap-2 pr-12">
-        <Skeleton className="h-6 w-20 rounded-full" />
-        <Skeleton className="h-5 w-16 rounded-full" />
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
+        {/* series */}
+        <Skeleton className="mb-2 h-4 w-24 rounded" />
+
+        {/* title */}
+        <Skeleton className="mb-3 h-8 w-3/4 rounded-lg" />
+
+        {/* description */}
+        <div className="mb-4 flex-1 space-y-2">
+          <Skeleton className="h-4 w-full rounded" />
+          <Skeleton className="h-4 w-full rounded" />
+          <Skeleton className="h-4 w-5/6 rounded" />
+        </div>
+
+        {/* meta row */}
+        <div className="mb-5 flex items-center gap-5">
+          <Skeleton className="h-4 w-16 rounded" />
+          <Skeleton className="h-4 w-20 rounded" />
+        </div>
+
+        {/* CTA button */}
+        <Skeleton className="h-[52px] w-full rounded-xl" />
       </div>
-
-      {/* title */}
-      <Skeleton className="h-6 w-3/4 rounded-lg" />
-
-      {/* description */}
-      <div className="space-y-2 flex-1">
-        <Skeleton className="h-4 w-full rounded" />
-        <Skeleton className="h-4 w-5/6 rounded" />
-      </div>
-
-      {/* meta row */}
-      <div className="flex items-center gap-4">
-        <Skeleton className="h-4 w-16 rounded" />
-        <Skeleton className="h-4 w-20 rounded" />
-      </div>
-
-      {/* CTA button */}
-      <Skeleton className="h-10 w-full rounded-lg" />
     </div>
   );
 }
