@@ -22,11 +22,11 @@ const DAY_LABELS: Record<Day, string> = {
 };
 
 const BUILD_ITEMS = [
-  'Analyzing your goals…',
-  'Matching exercises to your equipment…',
-  'Avoiding moves that stress your knees…',
+  'Reading your goals…',
+  'Setting your weekly schedule…',
+  'Choosing your training split…',
   'Calculating your calorie target…',
-  'Generating your hero plan…',
+  'Putting your hero plan together…',
 ];
 
 export default function Onboarding() {

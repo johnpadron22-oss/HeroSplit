@@ -90,7 +90,7 @@ export const QUIZ_STEPS: StepConfig[] = [
     id: 'archetype',
     field: 'archetype',
     title: 'Pick your hero style',
-    subtitle: 'This shapes your training flavor',
+    subtitle: 'It shows on your profile',
     kind: 'single',
     required: true,
     options: [
@@ -188,8 +188,8 @@ export const QUIZ_STEPS: StepConfig[] = [
   {
     id: 'limitations',
     field: 'limitations',
-    title: 'Anything we should work around?',
-    subtitle: "We'll swap out exercises that stress these areas",
+    title: 'Anything you need to be careful with?',
+    subtitle: "We don't change your workouts for this yet. Skip or swap any exercise that hurts, and check with a doctor if you're injured.",
     kind: 'multi',
     required: true,
     defaultValue: ['none'],
@@ -207,6 +207,7 @@ export const QUIZ_STEPS: StepConfig[] = [
     id: 'equipment',
     field: 'equipment',
     title: 'What can you train with?',
+    subtitle: "Programs aren't matched to this yet, so check the exercises before you start.",
     kind: 'multi',
     required: true,
     options: [
