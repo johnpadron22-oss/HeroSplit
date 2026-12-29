@@ -146,7 +146,7 @@ export default function Onboarding() {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
         <div className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-muted-foreground">Saving your plan…</p>
+        <p className="text-sm text-muted-foreground">Setting up your profile…</p>
       </div>
     );
   }
@@ -154,7 +154,7 @@ export default function Onboarding() {
   if (saveFailed) {
     return (
       <div role="alert" className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <h2 className="text-2xl font-display font-black">Your plan didn't save</h2>
+        <h2 className="text-2xl font-display font-black">Your profile didn't save</h2>
         <p className="text-sm text-muted-foreground max-w-xs">Check your connection and try again. Your answers are still on this device.</p>
         <button
           type="button"
@@ -236,7 +236,7 @@ export default function Onboarding() {
                     Train like the hero<br />you want to become
                   </h1>
                   <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed">
-                    Answer 14 quick questions and we'll build a personalized workout plan in under 2 minutes.
+                    Answer 14 quick questions and we'll suggest a weekly schedule, training split, and calorie target.
                   </p>
                 </div>
               </div>
@@ -400,10 +400,10 @@ export default function Onboarding() {
                   }}
                   className="w-full h-14 rounded-2xl bg-cyan-500 text-black font-bold text-base hover:bg-cyan-400 active:scale-[0.98] transition-all shadow-lg shadow-cyan-900/30"
                 >
-                  Save your plan →
+                  {user ? 'Finish setup →' : 'Create free account →'}
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
-                  {user ? 'Saved to your account' : 'Create a free account to save your plan and track progress'}
+                  We save your hero style and experience level. Screenshot this page to keep your schedule and calorie target.
                 </p>
               </div>
             </motion.div>
@@ -424,10 +424,10 @@ export default function Onboarding() {
               <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4">
                 <div className="text-5xl">{plan?.archetypeEmoji ?? '⚡'}</div>
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-display font-black">{plan ? 'Save your plan' : 'Welcome back'}</h2>
+                  <h2 className="text-2xl font-display font-black">{plan ? 'Create your free account' : 'Welcome back'}</h2>
                   <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
                     {plan
-                      ? `Sign in to save your ${plan.archetypeName} plan and start your first workout.`
+                      ? `Sign in to save your ${plan.archetypeName} style and start your first workout.`
                       : 'Sign in to your HeroSplit account.'}
                   </p>
                 </div>
@@ -479,7 +479,7 @@ export default function Onboarding() {
               <div className="space-y-3">
                 <h2 className="text-2xl font-display font-black">You're all set!</h2>
                 <p className="text-sm text-muted-foreground max-w-xs mx-auto leading-relaxed">
-                  Your hero plan is saved. Time to start your first workout.
+                  Your hero style is saved. Time to start your first workout.
                 </p>
               </div>
               <button
