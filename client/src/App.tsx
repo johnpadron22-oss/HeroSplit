@@ -65,8 +65,10 @@ function Router() {
         </Route>
 
         <Route path="/">
-          {/* A sign-in link can land here; finish saving the quiz first. */}
-          {!isAuthenticated || hasPendingAnswers() ? <Redirect to="/onboarding" /> : <Home />}
+          {/* A sign-in link can land here; finish saving the quiz first. This must be a
+              function: saving clears the answers without re-rendering Router, and a
+              stale check sends people back to onboarding forever. */}
+          {() => (!isAuthenticated || hasPendingAnswers() ? <Redirect to="/onboarding" /> : <Home />)}
         </Route>
 
         <Route path="/workout/:slug">
