@@ -225,7 +225,7 @@ export default function Landing() {
             {/* Mini stats */}
             <motion.div variants={fadeUp} className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
               {[
-                { value: "37", label: "Workouts" },
+                { value: "40", label: "Workouts" },
                 { value: "3", label: "Training Tiers" },
                 { value: "8", label: "XP Ranks" },
                 { value: "Free", label: "To Start" },
@@ -271,7 +271,7 @@ export default function Landing() {
               {
                 step: "01",
                 title: "Choose Your Path",
-                desc: "Sign up with your email in seconds. Pick Hero or Villain. Choose your archetype — Dark Vigilante, Thunder Giant, Void Sorcerer, and more.",
+                desc: "Pick your hero style and sign up with your email. Then train like Night Acrobat, Solar Sentinel, Banished Prince, and more.",
                 image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&auto=format&fit=crop",
                 borderColor: "rgba(255,255,255,0.1)",
                 effectBgColor: "rgba(255,255,255,0.04)",
@@ -345,7 +345,7 @@ export default function Landing() {
                 time: "40–60 min",
                 style: "Full Body A / B / C",
                 level: "Beginner",
-                perks: ["Machine-based lifts", "Stable movement patterns", "Build technique & confidence", "3 full-body programs"],
+                perks: ["Machine-based lifts", "Stable movement patterns", "Build technique & confidence"],
                 emoji: "🛡️",
               },
               {
@@ -358,7 +358,7 @@ export default function Landing() {
                 time: "55–75 min",
                 style: "Upper / Lower Split",
                 level: "Intermediate",
-                perks: ["Free weights introduced", "Upper/lower split", "Hypertrophy focus", "4 structured programs"],
+                perks: ["Free weights introduced", "Upper/lower split", "Hypertrophy focus"],
                 emoji: "⚔️",
                 featured: true,
               },
@@ -372,7 +372,7 @@ export default function Landing() {
                 time: "60–90 min",
                 style: "Push / Pull / Legs",
                 level: "Advanced",
-                perks: ["Full PPL + hypertrophy days", "Intensity techniques", "Fatigue & deload planning", "5 elite programs"],
+                perks: ["Full PPL + hypertrophy days", "Intensity techniques", "Fatigue & deload planning"],
                 emoji: "💀",
               },
             ].map((tier) => (
@@ -462,14 +462,14 @@ export default function Landing() {
               },
               {
                 emoji: "🦹",
-                title: "12 Archetypes",
-                desc: "Pick from 6 Hero archetypes (Dark Vigilante, Thunder Giant…) or 6 Villain archetypes (Void Sorcerer, Berserker…). Shape your identity.",
+                title: "4 Hero Styles",
+                desc: "Powerhouse, Speedster, Warrior, or All-Rounder. Pick the style that fits you and wear it on your profile.",
                 color: "border-purple-500/20",
               },
               {
                 emoji: "⛩️",
                 title: "Anime Arcs",
-                desc: "Pro unlocks 10 anime-inspired programs across shonen, battle, and power archetypes. Train like the legends.",
+                desc: "Pro unlocks 18 anime-inspired programs, from Banished Prince to Shadow Monarch. Train like the legends.",
                 color: "border-red-500/20",
               },
             ].map((f) => (
@@ -538,9 +538,9 @@ export default function Landing() {
               </Button>
               <ul className="space-y-3">
                 {[
-                  "6 Hero workouts",
-                  "Foundation Series (3 programs)",
-                  "Blueprint Series (4 programs)",
+                  "4 Hero programs",
+                  "Night Acrobat, Web-Slinger, Caped Detective, Solar Sentinel",
+                  "Workout history with sets & weights",
                   "XP rank progression",
                   "Streak & session tracking",
                   "Loot drops",
@@ -581,10 +581,10 @@ export default function Landing() {
                 <ul className="space-y-3">
                   {[
                     "Everything in Free",
-                    "6 Villain Tier workouts",
-                    "10 Anime Arc programs (shonen, battle, power archetypes)",
-                    "Nemesis Series: PPL + Hypertrophy",
-                    "Full workout history with sets & weights",
+                    "All 40 programs — 36 more than Free",
+                    "13 more Hero programs",
+                    "5 Villain Arc programs",
+                    "18 Anime Arc programs",
                     "Cancel anytime via billing portal",
                   ].map((f) => (
                     <li key={f} className="flex items-center gap-3 text-sm">
@@ -620,7 +620,7 @@ export default function Landing() {
               Your next PR is waiting
             </motion.h2>
             <motion.p variants={fadeUp} className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
-              Join free. Pick your archetype. Log your first session in under 2 minutes.
+              Join free. Pick your hero style. Log your first session today.
             </motion.p>
             <motion.div variants={fadeUp}>
               <Button
