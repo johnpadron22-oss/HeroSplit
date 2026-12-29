@@ -8,6 +8,9 @@ export class HttpError extends Error {
   }
 }
 
+// Where the iPhone app's web view runs. Every route still needs a signed-in token.
+const IOS_APP_ORIGIN = "capacitor://localhost";
+
 const MAX_BODY_BYTES = 8 * 1024;
 
 function allowedOrigin(): string | null {
@@ -19,13 +22,13 @@ function allowedOrigin(): string | null {
 }
 
 /**
- * CORS for browser routes: only the exact HeroSplit origin is ever echoed back.
+ * CORS for browser routes: only the exact HeroSplit site and iPhone app origins are ever echoed back.
  * Same-origin requests (the normal case) need no CORS at all.
  * Returns true when the request was a preflight and has been answered.
  */
 export function applyCors(req: VercelRequest, res: VercelResponse, methods: string[]): boolean {
   const origin = req.headers.origin;
-  const allowed = allowedOrigin();
+  const allowed = origin === IOS_APP_ORIGIN ? IOS_APP_ORIGIN : allowedOrigin();
   res.setHeader("Vary", "Origin");
   if (origin && allowed && origin === allowed) {
     res.setHeader("Access-Control-Allow-Origin", allowed);

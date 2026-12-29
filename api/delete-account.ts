@@ -4,6 +4,7 @@ import { getAdmin, getStripe } from "./_lib/deps.js";
 import { applyCors, clientIp, parseBody, requireMethod, sendError } from "./_lib/http.js";
 import { requireUser } from "./_lib/auth.js";
 import { enforceRateLimit } from "./_lib/rateLimit.js";
+import { deleteCustomer, revenueCatEnabled } from "./_lib/revenuecat.js";
 
 // The literal string guards against accidental calls.
 const Body = z.object({ confirm: z.literal("DELETE MY ACCOUNT") }).strict();
@@ -38,6 +39,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         if ((err as { code?: string }).code !== "resource_missing") throw err;
       }
     }
+
+    // Only Apple can stop an App Store subscription; this erases RevenueCat's record.
+    if (revenueCatEnabled()) await deleteCustomer(user.id);
 
     const { error: dataError } = await admin.rpc("delete_user_data", { p_user_id: user.id });
     if (dataError) throw dataError;

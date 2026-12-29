@@ -2,11 +2,11 @@ import type { VercelRequest, VercelResponse } from "./_lib/vercel.js";
 import type Stripe from "stripe";
 import { getAdmin, getStripe, ConfigError } from "./_lib/deps.js";
 import { HttpError, sendError } from "./_lib/http.js";
+import { fetchEntitlement, PRO_STATUSES, revenueCatEnabled } from "./_lib/revenuecat.js";
 
 export const config = { api: { bodyParser: false } };
 
 const MAX_BODY_BYTES = 512 * 1024;
-const PRO_STATUSES = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
 
 async function readRawBody(req: VercelRequest): Promise<Buffer> {
   const chunks: Buffer[] = [];
@@ -39,6 +39,13 @@ async function setPro(filter: { userId?: string; customerId?: string }, isPro: b
     return;
   }
   if (filter.customerId) {
+    // Someone who also bought Pro in the iPhone app keeps it when Stripe ends.
+    if (!isPro && revenueCatEnabled()) {
+      const { data, error } = await admin
+        .from("user_subscriptions").select("user_id").eq("stripe_customer_id", filter.customerId).maybeSingle();
+      if (error) throw error;
+      if (data && (await fetchEntitlement(data.user_id)).isPro) return;
+    }
     const { error } = await admin
       .from("user_subscriptions")
       .update({ is_pro: isPro, ...(isPro ? { cancelled_at: null } : { cancelled_at: now }) })

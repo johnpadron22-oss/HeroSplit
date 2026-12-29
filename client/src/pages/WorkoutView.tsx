@@ -2,7 +2,7 @@ import { inPlayApp } from "@/lib/playApp";
 import { useEffect, useRef, useState } from "react";
 import { useRoute, Link } from "wouter";
 import { useWorkout, useCreateLog, useIsPro } from "@/hooks/use-workouts";
-import { PaywallDialog } from "@/components/PaywallDialog";
+import { UpgradeDialog } from "@/components/UpgradeDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -205,7 +205,7 @@ export default function WorkoutView() {
             </Link>
           </div>
         </div>
-        <PaywallDialog open={showPaywall} onOpenChange={setShowPaywall} />
+        <UpgradeDialog open={showPaywall} onOpenChange={setShowPaywall} />
       </>
     );
   }

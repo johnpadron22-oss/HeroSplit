@@ -4,6 +4,7 @@ import { Switch, Route, Redirect } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
+import { useAppStoreSession } from "@/hooks/use-app-store";
 import { hasPendingAnswers } from "@/features/onboarding/store";
 import { PrivacyModeProvider } from "@/contexts/privacy-mode";
 import { Loader2 } from "lucide-react";
@@ -87,6 +88,7 @@ function Router() {
 }
 
 function App() {
+  useAppStoreSession();
   return (
     <PrivacyModeProvider>
       <TooltipProvider>

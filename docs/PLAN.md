@@ -44,6 +44,7 @@ Apple and usually Google require in-app purchase for digital subscriptions bough
 - **B:** Apple/Google in-app purchase in the app, verified server-side into `user_subscriptions`; Stripe stays for web.
 - **Done when:** the owner picks A or B and it is built and tested.
 - **2026-12-19:** A is built for Android (the Play app hides prices, upgrade and billing controls; see `client/src/lib/playApp.ts`). Still to test on a real phone; iOS not decided.
+- **2026-12-29:** the owner chose B for iPhone, through RevenueCat. The code is built and tested against a simulated store; still to do: store setup and a real-device test. See `docs/REVENUECAT.md`.
 
 ## Step 4 — App store release (Capacitor)
 Needs the owner's Mac (Xcode) and Android Studio, plus Apple Developer ($99/yr) and Google Play ($25) accounts.
