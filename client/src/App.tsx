@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { arrivedFromSignIn } from "@/lib/supabase";
+import { inIosApp } from "@/lib/iosApp";
 import { Switch, Route, Redirect } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -38,7 +39,7 @@ function SignInFailed() {
     <div role="alert" className="fixed inset-x-4 top-4 z-50 mx-auto max-w-md rounded-2xl border border-destructive/50 bg-card p-4 text-sm shadow-2xl">
       <p className="font-bold">Sign-in didn't finish</p>
       <p className="mt-1 text-muted-foreground">
-        Email links work once, expire, and must be opened in the same browser where you asked for them. Please try again.
+        Email links work once, expire, and must be opened {inIosApp ? "on this iPhone" : "in the same browser where you asked for them"}. Please try again.
       </p>
       <button type="button" onClick={() => setDismissed(true)} className="mt-2 font-semibold underline">
         Dismiss

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { X, Mail } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { AppleSignInButton } from "@/components/AppleSignInButton";
 
 export function MagicLinkModal({ onClose, redirectPath }: { onClose: () => void; redirectPath?: string }) {
-  const { sendMagicLink, signInWithGoogle } = useAuth();
+  const { sendMagicLink, signInWithGoogle, signInWithApple } = useAuth();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -48,7 +49,13 @@ export function MagicLinkModal({ onClose, redirectPath }: { onClose: () => void;
                 <p className="text-xs text-muted-foreground">No password needed</p>
               </div>
             </div>
-            {/* Onboarding passes redirectPath and shows its own Google button. */}
+            {/* Onboarding passes redirectPath and shows its own Apple and Google buttons. */}
+            {!redirectPath && (
+              <AppleSignInButton
+                onClick={async () => setError((await signInWithApple("/landing")).error ?? "")}
+                className="h-11 rounded-xl mb-3"
+              />
+            )}
             {!redirectPath && (
               <Button
                 type="button"
