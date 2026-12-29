@@ -469,7 +469,7 @@ export default function Landing() {
               {
                 emoji: "⛩️",
                 title: "Anime Arcs",
-                desc: "Pro unlocks 16 anime-inspired programs, from Banished Prince to Shadow Hunter. Train like the legends.",
+                desc: "Pro unlocks 18 anime-inspired programs, from Banished Prince to Shadow Monarch. Train like the legends.",
                 color: "border-red-500/20",
               },
             ].map((f) => (
@@ -539,7 +539,7 @@ export default function Landing() {
               <ul className="space-y-3">
                 {[
                   "4 Hero programs",
-                  "Night Acrobat, Agile Climber, Night Detective, Solar Sentinel",
+                  "Night Acrobat, Web-Slinger, Caped Detective, Solar Sentinel",
                   "Workout history with sets & weights",
                   "XP rank progression",
                   "Streak & session tracking",
@@ -582,9 +582,9 @@ export default function Landing() {
                   {[
                     "Everything in Free",
                     "All 40 programs — 36 more than Free",
-                    "11 more Hero programs",
-                    "9 Villain Arc programs",
-                    "16 Anime Arc programs",
+                    "13 more Hero programs",
+                    "5 Villain Arc programs",
+                    "18 Anime Arc programs",
                     "Cancel anytime via billing portal",
                   ].map((f) => (
                     <li key={f} className="flex items-center gap-3 text-sm">

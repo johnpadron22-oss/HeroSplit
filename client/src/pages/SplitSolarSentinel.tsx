@@ -126,7 +126,7 @@ export default function SplitSolarSentinel() {
               🦅 Night Acrobat — Bodyweight calisthenics →
             </Link>
             <Link href="/splits/agile-climber" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              🧗 Agile Climber — Upper/Lower athletic split →
+              🧗 Web-Slinger — Upper/Lower athletic split →
             </Link>
           </div>
         </section>

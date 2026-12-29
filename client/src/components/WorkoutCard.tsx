@@ -7,6 +7,7 @@ import type { Workout } from "@/hooks/use-workouts";
 import { usePrefetchWorkout } from "@/hooks/use-workouts";
 import { isTooAdvanced } from "@/lib/difficulty";
 import { EmblemPanel } from "@/components/CharacterEmblem";
+import { decoderFor } from "@/lib/decoders";
 
 interface WorkoutCardProps {
   workout: Workout;
@@ -39,6 +40,7 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
   const accent = isVillain ? "var(--villain)" : "var(--hero)";
 
   const split = splitLabel(workout);
+  const decoder = decoderFor(workout.slug);
 
   return (
     <motion.div
@@ -80,9 +82,15 @@ export function WorkoutCard({ workout, isLocked = false, onUnlock, experienceLev
           <div className="mb-2 text-xs font-semibold text-muted-foreground line-clamp-1">{workout.series}</div>
         )}
 
-        <h3 className="mb-3 font-poster text-4xl font-extrabold uppercase leading-[0.92] tracking-wide line-clamp-2">
+        <h3 className="mb-1.5 font-poster text-4xl font-extrabold uppercase leading-[0.92] tracking-wide line-clamp-2">
           {workout.name}
         </h3>
+
+        {decoder && (
+          <p className="mb-3 text-xs font-medium italic leading-snug text-muted-foreground line-clamp-1">
+            {decoder}
+          </p>
+        )}
 
         <div className="mb-4 flex-1">
           <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{workout.description}</p>

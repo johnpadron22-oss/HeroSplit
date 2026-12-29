@@ -12,15 +12,15 @@ interface PaywallDialogProps {
 
 const FREE_SPLITS = [
   { name: "Night Acrobat",  emoji: "🦅", focus: "Upper/Lower · 4 days" },
-  { name: "Night Detective", emoji: "🔍", focus: "Push/Pull/Legs · 7 days" },
-  { name: "Agile Climber",  emoji: "🧗", focus: "Push/Pull/Legs · 5 days" },
+  { name: "Caped Detective", emoji: "🔍", focus: "Push/Pull/Legs · 7 days" },
+  { name: "Web-Slinger",  emoji: "🧗", focus: "Push/Pull/Legs · 5 days" },
   { name: "Solar Sentinel", emoji: "☀️", focus: "Full body · 3 days" },
 ];
 
 const PRO_TIERS = [
-  { label: "Anime Arc",   count: "16 programs",      emoji: "⚡", color: "text-amber-300" },
-  { label: "More Heroes", count: "11 more programs", emoji: "🦸", color: "text-cyan-300" },
-  { label: "Villain Arc", count: "9 programs",       emoji: "💀", color: "text-purple-300" },
+  { label: "Anime Arc",   count: "18 programs",      emoji: "⚡", color: "text-amber-300" },
+  { label: "More Heroes", count: "13 more programs", emoji: "🦸", color: "text-cyan-300" },
+  { label: "Villain Arc", count: "5 programs",       emoji: "💀", color: "text-purple-300" },
 ];
 
 export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {

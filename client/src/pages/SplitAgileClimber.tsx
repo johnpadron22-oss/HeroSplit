@@ -22,9 +22,9 @@ const WHO_FOR = [
 
 export default function SplitAgileClimber() {
   useEffect(() => {
-    document.title = "Agile Climber Program — Free Upper/Lower Athletic Split | HeroSplit";
+    document.title = "Web-Slinger Program — Free Upper/Lower Athletic Split | HeroSplit";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Agile Climber is a free 6-week upper/lower workout program on HeroSplit. Build athletic strength and mobility with dumbbells or bodyweight.");
+    if (meta) meta.setAttribute("content", "Web-Slinger is a free 6-week upper/lower workout program on HeroSplit. Build athletic strength and mobility with dumbbells or bodyweight.");
   }, []);
 
   return (
@@ -39,7 +39,7 @@ export default function SplitAgileClimber() {
         <div className="space-y-4">
           <div className="text-6xl">🧗</div>
           <h1 className="font-poster text-5xl font-extrabold uppercase tracking-wide leading-[0.95]">
-            Agile Climber Program
+            Web-Slinger Program
           </h1>
           <p className="text-muted-foreground leading-relaxed">
             A 6-week upper/lower split focused on athletic development. Build functional strength, mobility, and explosive power — with dumbbells or bodyweight. 4 sessions per week.
@@ -110,7 +110,7 @@ export default function SplitAgileClimber() {
         </section>
 
         <div className="-mx-6 px-6 py-8 border-y border-cyan-500/20 bg-cyan-500/5 text-center space-y-3">
-          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Start Agile Climber — Free</h2>
+          <h2 className="font-poster text-2xl font-extrabold uppercase tracking-wide">Start Web-Slinger — Free</h2>
           <p className="text-sm text-muted-foreground">Create a free account and track every session with XP, streaks and loot drops.</p>
           <Link href="/landing">
             <span className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-xl transition-colors text-sm">

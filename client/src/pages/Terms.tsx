@@ -40,7 +40,7 @@ export default function Terms() {
 
           <h2>4. Free and Pro Plans</h2>
           <p>
-            <strong>Free plan:</strong> Access to four Comics Hero workout programs (Night Acrobat, Agile Climber, Night Detective, and Solar Sentinel), XP progression, streaks, and loot drops at no charge.
+            <strong>Free plan:</strong> Access to four free Hero workout programs (Night Acrobat, Web-Slinger, Caped Detective, and Solar Sentinel), XP progression, streaks, and loot drops at no charge.
           </p>
           <p>
             <strong>Pro plan:</strong> Adds Villain Tier workouts, 10 Anime Arc programs, Nemesis Series (Push/Pull/Legs + Hypertrophy), and full workout history with sets and weights. Pro is billed monthly ($4.99/month) or annually ($39.99/year), charged via Stripe.

@@ -67,7 +67,7 @@ const workouts = [
     avatarEmoji: "🪶",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Cable Machine · Dip Station",
     isPro: false,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Upper/Lower 4-Day",
     program: {
       duration: "55-70",
@@ -90,14 +90,14 @@ const workouts = [
 
   {
     slug: "agile-climber",
-    name: "Agile Climber",
+    name: "Web-Slinger",
     description: "Lean, functional physique built for bodyweight mastery and reactive strength. Emphasizes back thickness, chest, and a chiselled core. 5-day Push/Pull/Legs/Core/Skills split.",
     type: "hero",
     difficulty: "Intermediate",
     avatarEmoji: "🕸️",
     equipment: "Pull-up Bar · Dip Station · Cables · Dumbbells · Rings (optional)",
     isPro: false,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Push/Pull/Legs 5-Day",
     program: {
       duration: "50-65",
@@ -119,14 +119,14 @@ const workouts = [
 
   {
     slug: "night-detective",
-    name: "Night Detective",
+    name: "Caped Detective",
     description: "Peak human physique — 210 lb of combat-ready muscle at sub-10% body fat. Built on a 7-day Push/Pull/Legs/Mobility/Push/Pull+Calisthenics cycle. Shoulders, traps, forearms, and quads as stand-out features.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "🦇",
     equipment: "Barbell · Full Cable Stack · Pull-up Bar · Dip Station · EZ Bar",
     isPro: false,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Push/Pull/Legs 7-Day",
     program: {
       duration: "60-75",
@@ -154,7 +154,7 @@ const workouts = [
     avatarEmoji: "☀️",
     equipment: "Barbell · Dumbbells · Cable Stack · Pull-up Bar",
     isPro: false,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Full-Body 3-Day",
     program: {
       duration: "55-70",
@@ -181,14 +181,14 @@ const workouts = [
 
   {
     slug: "hooded-brawler",
-    name: "Hooded Brawler",
+    name: "Crimson Hood",
     description: "Muscular anti-hero build — wide back, thick traps, and powerful arms over a lean-athletic base. Tactical aggression in every movement. 5-day Push/Pull/Legs/Upper/Lower split.",
     type: "villain",
     difficulty: "Advanced",
     avatarEmoji: "🎯",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Pull-up Bar",
     isPro: true,
-    series: "Comics Villain",
+    series: "Comics",
     workoutStyle: "Push/Pull/Legs 5-Day",
     program: {
       duration: "60-75",
@@ -216,7 +216,7 @@ const workouts = [
     avatarEmoji: "🔥",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Kettlebell · Jump Rope",
     isPro: true,
-    series: "Anime & Animation",
+    series: "Anime",
     workoutStyle: "Upper/Lower 4-Day + Conditioning",
     program: {
       duration: "55-70",
@@ -245,7 +245,7 @@ const workouts = [
     avatarEmoji: "🔫",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Kettlebell · Sandbag (optional)",
     isPro: true,
-    series: "Game & Film",
+    series: "Games & Film",
     workoutStyle: "Military Full-Body 4-Day",
     program: {
       duration: "60-75",
@@ -274,7 +274,7 @@ const workouts = [
     avatarEmoji: "🏹",
     equipment: "Barbell · Pull-up Bar · Cable Stack · Dumbbells · Resistance Bands",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Upper/Lower 4-Day",
     program: {
       duration: "55-65",
@@ -296,14 +296,14 @@ const workouts = [
 
   {
     slug: "sensory-fighter",
-    name: "Sensory Fighter",
+    name: "Blind Vigilante",
     description: "Dense, athletic muscle at low body fat — lean face and visible conditioning define the look. Strength + combat conditioning in 4 days. Push/Pull/Legs + sparring-style finisher.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "👊",
     equipment: "Smith Machine · Cables · Dumbbells · Pull-up Bar · Speed Bag (optional)",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Push/Pull/Legs 4-Day",
     program: {
       duration: "60-75",
@@ -325,14 +325,14 @@ const workouts = [
 
   {
     slug: "cursed-hunter",
-    name: "Cursed Hunter",
+    name: "Demon Blade",
     description: "Superhuman strength packed into a lean, explosive frame. Dominant grip, powerful posterior chain, and explosive upper body. Pure functional strength — no fluff. 4-day program.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "⚡",
     equipment: "Barbell · Pull-up Bar · Dumbbells · Kettlebell · Trap Bar (optional)",
     isPro: true,
-    series: "Anime Villain",
+    series: "Anime",
     workoutStyle: "Strength 4-Day",
     program: {
       duration: "60-75",
@@ -360,7 +360,7 @@ const workouts = [
     avatarEmoji: "💪",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Neck Harness · Grip Tools",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "High-Volume Brawler 5-Day",
     program: {
       duration: "75-90",
@@ -381,14 +381,14 @@ const workouts = [
 
   {
     slug: "shadow-hunter",
-    name: "Shadow Hunter",
+    name: "Shadow Monarch",
     description: "Sleek, lethal physique — lean muscle, powerful legs, and explosive athleticism. Speed and grace over sheer mass. Athletic warrior program: 4-day Upper/Lower + speed work.",
     type: "anime",
     difficulty: "Advanced",
     avatarEmoji: "🌑",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Box (plyometrics) · Cable Stack",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Upper/Lower 4-Day + Speed",
     program: {
       duration: "55-70",
@@ -410,14 +410,14 @@ const workouts = [
 
   {
     slug: "everyday-hero",
-    name: "Everyday Hero",
+    name: "One-Punch Everyman",
     description: "Deceptively powerful physique achieved through relentless, high-rep conditioning. Full-body endurance and muscular balance. The legendary 100-rep protocol, now structured for progressive overload.",
     type: "anime",
     difficulty: "Intermediate",
     avatarEmoji: "🥊",
     equipment: "Bodyweight · Pull-up Bar · Jump Rope · Optional light weights",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Conditioning Daily",
     program: {
       duration: "30-45",
@@ -438,14 +438,14 @@ const workouts = [
 
   {
     slug: "rabbit-brawler",
-    name: "Rabbit Brawler",
+    name: "Rabbit Striker",
     description: "Explosive lower-body powerhouse with lean upper body — powerful glutes, quads, and devastating kicks. Plyometric-heavy program with combat conditioning. 4-day split.",
     type: "anime",
     difficulty: "Advanced",
     avatarEmoji: "🐰",
     equipment: "Barbell · Dumbbells · Box · Cable Stack · Pull-up Bar",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Lower Dominant 4-Day",
     program: {
       duration: "55-70",
@@ -467,14 +467,14 @@ const workouts = [
 
   {
     slug: "rogue-brawler",
-    name: "Rogue Brawler",
+    name: "Rogue Ninja",
     description: "Combat monster — exceptional strength-to-weight ratio, explosive power, and predatory conditioning. Martial arts physique with maximum functional output. 5-day mixed program.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "🌪️",
     equipment: "Barbell · Pull-up Bar · Dumbbells · Heavy Bag · Jump Rope",
     isPro: true,
-    series: "Anime Villain",
+    series: "Anime",
     workoutStyle: "Combat Strength 5-Day",
     program: {
       duration: "60-75",
@@ -495,14 +495,14 @@ const workouts = [
 
   {
     slug: "alien-warlord",
-    name: "Alien Warlord",
+    name: "Alien Emperor",
     description: "Elite mass and crushing raw strength — the ultimate dominant physique. Thick chest, barn-door back, and powerful legs. Power-hypertrophy program: 5-day split, heavy compounds.",
-    type: "villain",
+    type: "anime",
     difficulty: "Elite",
     avatarEmoji: "👑",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Dip Station",
     isPro: true,
-    series: "Comics Villain",
+    series: "Anime",
     workoutStyle: "Power-Hypertrophy 5-Day",
     program: {
       duration: "70-85",
@@ -523,14 +523,14 @@ const workouts = [
 
   {
     slug: "storm-bringer",
-    name: "Storm Bringer",
+    name: "Thunder God",
     description: "Godlike size and strength — massive shoulders, thick arms, and a powerful barrel chest. Built for awe-inspiring mass. 4-day power-size split with heavy overhead pressing priority.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "⚡",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Dip Station",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Power-Size 4-Day",
     program: {
       duration: "65-80",
@@ -559,7 +559,7 @@ const workouts = [
     avatarEmoji: "🔩",
     equipment: "Barbell · Dumbbells · Cable Stack · Pull-up Bar",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Push/Pull/Legs 4-Day",
     program: {
       duration: "55-70",
@@ -588,7 +588,7 @@ const workouts = [
     avatarEmoji: "🧛",
     equipment: "Full Cable Stack · Barbell · Dumbbells · Pull-up Bar",
     isPro: true,
-    series: "Anime Villain",
+    series: "Anime",
     workoutStyle: "Classic Bodybuilding 5-Day",
     program: {
       duration: "65-80",
@@ -609,14 +609,14 @@ const workouts = [
 
   {
     slug: "jungle-king",
-    name: "Jungle King",
+    name: "Jungle Lord",
     description: "Royal warrior physique — powerful, lean, and technically flawless. Dominant V-taper with strong legs and exceptional conditioning. 4-day athlete split with martial arts conditioning.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "🐾",
     equipment: "Barbell · Pull-up Bar · Dumbbells · Cable Stack · Plyometric Box",
     isPro: true,
-    series: "Comics Hero",
+    series: "Games & Film",
     workoutStyle: "Athlete 4-Day",
     program: {
       duration: "60-75",
@@ -638,14 +638,14 @@ const workouts = [
 
   {
     slug: "golden-challenger",
-    name: "Golden Challenger",
+    name: "Golden King",
     description: "Combat-dominant physique — shredded, powerful, and psychologically imposing. Built for strength AND aesthetics. Athletic muscle with combat conditioning overlay. 5-day program.",
-    type: "villain",
+    type: "anime",
     difficulty: "Advanced",
     avatarEmoji: "🥇",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Pull-up Bar · Heavy Bag",
     isPro: true,
-    series: "Comics Villain",
+    series: "Anime",
     workoutStyle: "Combat Hypertrophy 5-Day",
     program: {
       duration: "65-80",
@@ -667,14 +667,14 @@ const workouts = [
 
   {
     slug: "lethal-brute",
-    name: "Lethal Brute",
+    name: "Symbiote Brute",
     description: "Massive, terrifying physique — symbiotic size and predatory conditioning. Dominant chest, wide back, and imposing mass throughout. Heavy-volume mass-building program.",
     type: "villain",
     difficulty: "Elite",
     avatarEmoji: "🕷️",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Dip Station",
     isPro: true,
-    series: "Comics Villain",
+    series: "Comics",
     workoutStyle: "Mass Building 5-Day",
     program: {
       duration: "70-90",
@@ -695,14 +695,14 @@ const workouts = [
 
   {
     slug: "proud-prince",
-    name: "Proud Prince",
+    name: "Explosive Prodigy",
     description: "Elite warrior physique built on relentless pride and absolute training discipline. Massive upper body, thick traps, explosive power. 5-day high-volume power-hypertrophy program.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "👸",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Pull-up Bar",
     isPro: true,
-    series: "Anime Anti-Hero",
+    series: "Anime",
     workoutStyle: "Power-Hypertrophy 5-Day",
     program: {
       duration: "70-85",
@@ -723,14 +723,14 @@ const workouts = [
 
   {
     slug: "cursed-king",
-    name: "Cursed King",
+    name: "King of Curses",
     description: "Supernatural calisthenics mastery — lean, powerful, and technically terrifying. Bodyweight control at its absolute peak. 4-day weighted calisthenics program with skill progressions.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "👁️",
     equipment: "Pull-up Bar · Dip Station · Rings · Parallettes · Weight Vest",
     isPro: true,
-    series: "Anime Villain",
+    series: "Anime",
     workoutStyle: "Weighted Calisthenics 4-Day",
     program: {
       duration: "60-75",
@@ -751,14 +751,14 @@ const workouts = [
 
   {
     slug: "legendary-warlord",
-    name: "Legendary Warlord",
+    name: "Legendary Berserker",
     description: "Imposing war-god physique — overwhelming size, supreme power, and battlefield conditioning. Dominant in every dimension. Heavy 5-day mass-and-strength program.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "⚔️",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Dip Station",
     isPro: true,
-    series: "Anime Villain",
+    series: "Anime",
     workoutStyle: "Mass & Strength 5-Day",
     program: {
       duration: "70-90",
@@ -787,7 +787,7 @@ const workouts = [
     avatarEmoji: "🍥",
     equipment: "Pull-up Bar · Barbell · Dumbbells · Jump Rope",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Functional Endurance 5-Day",
     program: {
       duration: "55-70",
@@ -816,7 +816,7 @@ const workouts = [
     avatarEmoji: "🍖",
     equipment: "Pull-up Bar · Dumbbells · Jump Rope · Resistance Bands",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Power Conditioning 4-Day",
     program: {
       duration: "50-65",
@@ -838,14 +838,14 @@ const workouts = [
 
   {
     slug: "speedster",
-    name: "Speedster",
+    name: "Lightning Speedster",
     description: "Speed-dominant physique — explosive lower body, functional conditioning, and lean athletic build. Plyometric speed-strength protocol with short-rest conditioning. 4-day program.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "💨",
     equipment: "Barbell · Plyometric Box · Dumbbells · Sprint Track or Treadmill",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Speed-Strength 4-Day",
     program: {
       duration: "50-65",
@@ -866,14 +866,14 @@ const workouts = [
 
   {
     slug: "regenerating-mercenary",
-    name: "Regenerating Mercenary",
+    name: "Regenerating Merc",
     description: "Irreverent anti-hero with a surprisingly shredded physique. Full-body conditioning, high work capacity, and balanced strength. 4-day functional chaos program.",
     type: "villain",
     difficulty: "Intermediate",
     avatarEmoji: "💀",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Sled (optional) · Kettlebell",
     isPro: true,
-    series: "Comics Villain",
+    series: "Comics",
     workoutStyle: "Full-Body Conditioning 4-Day",
     program: {
       duration: "45-60",
@@ -895,14 +895,14 @@ const workouts = [
 
   {
     slug: "mad-giant",
-    name: "Mad Giant",
+    name: "Mad Titan",
     description: "Colossus-level strength and imposing mass. Built to crush — massive deadlifts, heavy squats, and superhuman pressing. 4-day power-building program for maximum size and strength.",
     type: "villain",
     difficulty: "Elite",
     avatarEmoji: "💜",
     equipment: "Barbell · Dumbbells · Full Cable Stack · Dip Station",
     isPro: true,
-    series: "Comics Villain",
+    series: "Comics",
     workoutStyle: "Power-Building 4-Day",
     program: {
       duration: "70-90",
@@ -930,7 +930,7 @@ const workouts = [
     avatarEmoji: "🔱",
     equipment: "Barbell · Dumbbells · Full Cable Stack · Pull-up Bar",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Athlete 4-Day",
     program: {
       duration: "60-75",
@@ -954,12 +954,12 @@ const workouts = [
     slug: "retired-assassin",
     name: "Retired Assassin",
     description: "Compact, deadly functional physique — lean muscle, tactical strength, and extraordinary conditioning. Built around combat efficiency and relentless precision. 4-day program.",
-    type: "villain",
+    type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "🖊️",
     equipment: "Barbell · Dumbbells · Pull-up Bar · Kettlebell · Heavy Bag",
     isPro: true,
-    series: "Game & Film",
+    series: "Games & Film",
     workoutStyle: "Tactical Strength 4-Day",
     program: {
       duration: "55-70",
@@ -981,14 +981,14 @@ const workouts = [
 
   {
     slug: "spartan-warrior",
-    name: "Spartan Warrior",
+    name: "Spartan of War",
     description: "Brutalist strength — raw power, battle-hardened conditioning, and terrifying work capacity. Built on ancient warrior principles updated for modern iron. 4-day program.",
-    type: "villain",
+    type: "hero",
     difficulty: "Elite",
     avatarEmoji: "🛡️",
     equipment: "Barbell · Pull-up Bar · Dip Station · Kettlebell · Chains (optional)",
     isPro: true,
-    series: "Game & Film",
+    series: "Games & Film",
     workoutStyle: "Warrior Strength 4-Day",
     program: {
       duration: "65-80",
@@ -1016,7 +1016,7 @@ const workouts = [
     avatarEmoji: "⚔️",
     equipment: "Pull-up Bar · Barbell · Dumbbells · Kettlebell · Rings",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Strength + Endurance 4-Day",
     program: {
       duration: "55-70",
@@ -1045,7 +1045,7 @@ const workouts = [
     avatarEmoji: "🙈",
     equipment: "Full Cable Stack · Pull-up Bar · Barbell · Dumbbells",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "Upper/Lower 4-Day",
     program: {
       duration: "60-75",
@@ -1075,7 +1075,7 @@ const workouts = [
     avatarEmoji: "🛡️",
     equipment: "Barbell · Dumbbells · Cable Stack · Pull-up Bar",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Full-Body 3-Day",
     program: {
       duration: "55-70",
@@ -1097,14 +1097,14 @@ const workouts = [
 
   {
     slug: "feral-brawler",
-    name: "Feral Brawler",
+    name: "Clawed Berserker",
     description: "Dense, compact muscle mass with dominant shoulders, chest, biceps, and quads. Built like a wrecking ball — short, stocky, and extremely powerful. High-volume dense-muscle program.",
     type: "hero",
     difficulty: "Advanced",
     avatarEmoji: "🐺",
     equipment: "Barbell · Dumbbells · Cable Stack · Pull-up Bar",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Dense Muscle 5-Day",
     program: {
       duration: "65-80",
@@ -1126,14 +1126,14 @@ const workouts = [
 
   {
     slug: "masked-titan",
-    name: "Masked Titan",
+    name: "Masked Breaker",
     description: "Overwhelming mass from chest through traps to quads — the physique of absolute physical dominance. Massive front yoke, armored back, and an iron base. 3-day heavy split.",
     type: "villain",
     difficulty: "Elite",
     avatarEmoji: "🎭",
     equipment: "Barbell · Dumbbells · Full Cable Stack · Dip Station",
     isPro: true,
-    series: "Comics Villain",
+    series: "Comics",
     workoutStyle: "Powerbuilding 3-Day",
     program: {
       duration: "65-80",
@@ -1155,14 +1155,14 @@ const workouts = [
 
   {
     slug: "energy-warrior",
-    name: "Energy Warrior",
+    name: "Ki Warrior",
     description: "The pinnacle physique — explosive power, elite musculature, and relentless training volume. Full-body high-volume program with power development and conditioning overlay.",
     type: "anime",
     difficulty: "Elite",
     avatarEmoji: "⭐",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Pull-up Bar · Plyometric Equipment",
     isPro: true,
-    series: "Anime Hero",
+    series: "Anime",
     workoutStyle: "High-Volume Power 6-Day",
     program: {
       duration: "70-90",
@@ -1184,14 +1184,14 @@ const workouts = [
 
   {
     slug: "gamma-hero",
-    name: "Gamma Hero",
+    name: "Gamma Giant",
     description: "Extreme mass — the largest, most powerful physique in any training program. Absolute size with unmatched raw strength. Heavy-volume bodybuilding program built for maximum growth.",
     type: "hero",
     difficulty: "Elite",
     avatarEmoji: "💚",
     equipment: "Barbell · Full Cable Stack · Dumbbells · Dip Station · Leg Press Machine",
     isPro: true,
-    series: "Comics Hero",
+    series: "Comics",
     workoutStyle: "Maximum Mass 5-Day",
     program: {
       duration: "75-95",
