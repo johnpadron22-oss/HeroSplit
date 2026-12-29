@@ -34,7 +34,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
         app to break scroll autopilot. Navy-tinted black (#0a0e1a) + warm white (#f5f0e8).
       */}
       <DialogContent
-        className="sm:max-w-md p-0 overflow-hidden border-0"
+        className="sm:max-w-md p-0 overflow-hidden border-0 [&>button]:z-10 [&>button]:rounded-full [&>button]:bg-background [&>button]:p-2 [&>button]:opacity-100"
         style={{ background: "#0a0e1a", color: "#f5f0e8" }}
       >
         {/* Screenreader-only title/description for accessibility */}
@@ -43,6 +43,8 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
           Choose a plan to unlock all Pro workout programs.
         </DialogDescription>
 
+        {/* Taller than most phones, so it scrolls here while the close button stays put. */}
+        <div className="max-h-[100dvh] overflow-y-auto overscroll-contain">
         {/* ── Header ── */}
         <div
           className="px-6 pt-6 pb-5 text-center space-y-3"
@@ -205,6 +207,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
             <a href="/privacy" className="underline hover:opacity-80">Privacy Policy</a>
             . No hidden fees, no fake discounts, no fake reviews.
           </p>
+        </div>
         </div>
       </DialogContent>
     </Dialog>
