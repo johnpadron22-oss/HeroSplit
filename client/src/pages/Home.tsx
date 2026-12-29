@@ -8,7 +8,9 @@ import { WalkthroughTip } from "@/components/WalkthroughTip";
 import { WorkoutGridSkeleton } from "@/components/WorkoutCardSkeleton";
 import { Leaderboard } from "@/components/Leaderboard";
 import { CommandMenu } from "@/components/CommandMenu";
-import { PaywallDialog } from "@/components/PaywallDialog";
+import { UpgradeDialog } from "@/components/UpgradeDialog";
+import { AppStoreSubscriptionCard } from "@/components/AppStoreSubscriptionCard";
+import { inIosApp } from "@/lib/iosApp";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { ProgressChart } from "@/components/ProgressChart";
 import { ProfileCard } from "@/components/ProfileCard";
@@ -777,7 +779,8 @@ export default function Home() {
             {!loadingProgress && (
               <div className="space-y-4">
                   {/* Subscription management — Pro users only */}
-                  {!inPlayApp && isPro && progress?.subscription?.stripeCustomerId && (
+                  {inIosApp && <AppStoreSubscriptionCard />}
+                  {!inPlayApp && !inIosApp && isPro && progress?.subscription?.stripeCustomerId && (
                     <div className="bg-card border border-purple-500/20 p-5 rounded-2xl flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
@@ -809,7 +812,7 @@ export default function Home() {
         </Tabs>
       </main>
 
-      <PaywallDialog open={showPaywall} onOpenChange={setShowPaywall} />
+      <UpgradeDialog open={showPaywall} onOpenChange={setShowPaywall} />
       <FeedbackDialog open={showFeedback} onOpenChange={setShowFeedback} profile={progress?.profile} />
 
     </div>

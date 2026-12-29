@@ -25,7 +25,7 @@ export function DeleteAccountCard() {
       <div>
         <div className="font-semibold text-sm">Delete account</div>
         <div className="text-xs text-muted-foreground">
-          Permanently erase your profile, workout history and feedback, and cancel any subscription.
+          Permanently erase your profile, workout history and feedback, and cancel any website subscription.
         </div>
       </div>
       <Button variant="outline" size="sm" className="shrink-0 border-destructive/40 text-destructive" onClick={() => setOpen(true)}>
@@ -37,8 +37,9 @@ export function DeleteAccountCard() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete your HeroSplit account?</AlertDialogTitle>
             <AlertDialogDescription>
-              This erases your profile, every workout log, XP, streaks and feedback, cancels your Pro
-              subscription immediately with no further charges, and removes your sign-in. It cannot be undone.
+              This erases your profile, every workout log, XP, streaks and feedback, cancels a Pro
+              website subscription immediately with no further charges, and removes your sign-in. It cannot be undone.
+              {" "}If you subscribed through the App Store, cancel it in your iPhone's Settings first: only Apple can stop those charges.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <label htmlFor="delete-confirm" className="text-sm">

@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
+import { API_BASE } from "@/lib/iosApp";
 import { format } from "date-fns";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -157,10 +158,10 @@ function computeStreak(logs: WorkoutLog[]): number {
 
 // ── API helper ───────────────────────────────────────────────────────────────
 
-async function callApi(path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+export async function callApi(path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) throw new Error("Please sign in again.");
-  const res = await fetch(path, {
+  const res = await fetch(API_BASE + path, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
