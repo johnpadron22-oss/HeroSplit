@@ -112,6 +112,15 @@ describe("revenuecat-sync", () => {
   });
 });
 
+it("changes nothing when RevenueCat's reply is malformed", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  fetchMock.mockImplementation(async () => new Response(JSON.stringify({
+    subscriber: { entitlements: { herosplit_pro: { product_identifier: "yearly" } }, subscriptions: { yearly: { store: "app_store" } } },
+  })));
+  expect((await post(sync, {}, bearer("token-a"))).statusCode).toBe(500);
+  expect(db.writes).toEqual([]);
+});
+
 describe("revenuecat-webhook", () => {
   it("rejects a missing or wrong secret", async () => {
     expect((await event({ app_user_id: A }, "Bearer wrong")).statusCode).toBe(401);

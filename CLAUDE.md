@@ -13,9 +13,9 @@ HeroSplit is a comic-book themed workout app: pick a character-inspired split, l
 | UI | Tailwind CSS + shadcn/ui (Radix UI, New York style) |
 | Animations | Framer Motion |
 | Data | Supabase Postgres, queried from the browser with supabase-js under RLS |
-| Server code | Vercel serverless functions in `api/` (Stripe + account deletion only) |
+| Server code | Vercel serverless functions in `api/` (payments, push, account deletion) |
 | Auth | Supabase Auth (email magic link + Google, PKCE) |
-| Payments | Stripe Checkout + Billing Portal + webhook |
+| Payments | Website: Stripe Checkout + Billing Portal + webhook. iPhone app: RevenueCat (`docs/REVENUECAT.md`) |
 | Mobile | Capacitor (`ios/`, `android/`), `npm run mobile:build` |
 
 ## Directory Structure
@@ -42,7 +42,7 @@ tests/api/        — Vitest tests for api/ routes
 - Every table has RLS. API roles get explicit column grants, never `ALL`. See `docs/SECURITY.md`.
 - Never send `user_id` from the browser; the database sets it from `auth.uid()`.
 - Profile stats (XP, streaks, totals) are computed by a DB trigger — never written by the client.
-- Pro gating is `user_subscriptions` (written only by the Stripe webhook). Pro workout programs are only returned by `get_workout()`.
+- Pro gating is `user_subscriptions` (written only by the Stripe and RevenueCat routes in `api/`). Pro workout programs are only returned by `get_workout()`.
 - `SUPABASE_SERVICE_ROLE_KEY` is server-only (`api/`). Only `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` may reach the browser.
 - API routes: `requireUser()` first, strict zod body, rate limit, `sendError()` for every failure.
 - Never disable RLS, widen grants, or use CORS `*` to fix an error — fix the policy/grant instead.
@@ -72,7 +72,7 @@ tests/api/        — Vitest tests for api/ routes
 | `achievements` | read own |
 | `feedback` | read/insert own; max 5/hour |
 | `user_profiles` | read own; insert/update only path, archetype, alias, experience_level |
-| `user_subscriptions` | read own (written only by Stripe webhook) |
+| `user_subscriptions` | read own (written only by the Stripe and RevenueCat routes) |
 
 ## API Routes
 
@@ -81,6 +81,8 @@ POST /api/create-checkout     { plan: "monthly" | "annual" }   (auth)
 POST /api/customer-portal     {}                               (auth)
 POST /api/delete-account      { confirm: "DELETE MY ACCOUNT" } (auth)
 POST /api/stripe-webhook      Stripe-signed events only
+POST /api/revenuecat-sync     {}                               (auth)
+POST /api/revenuecat-webhook  RevenueCat events with our secret Authorization header
 ```
 
 ## Development Commands

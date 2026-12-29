@@ -1,16 +1,22 @@
 import type Stripe from "stripe";
+import { z } from "zod";
 import { ConfigError, getAdmin, getStripe } from "./deps.js";
 
 export const ENTITLEMENT = "herosplit_pro";
 export const PRO_STATUSES = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
 
-interface Purchase { store?: string }
-interface Entitlement { product_identifier: string; expires_date: string | null; grace_period_expires_date?: string | null }
-export interface Subscriber {
-  entitlements?: Record<string, Entitlement>;
-  subscriptions?: Record<string, Purchase>;
-  non_subscriptions?: Record<string, Purchase[]>;
-}
+const Purchase = z.object({ store: z.string() });
+const Subscriber = z.object({
+  entitlements: z.record(z.string(), z.object({
+    product_identifier: z.string(),
+    // Required: null means "never expires", so a missing date must be an error.
+    expires_date: z.string().nullable(),
+    grace_period_expires_date: z.string().nullish(),
+  })).optional(),
+  subscriptions: z.record(z.string(), Purchase).optional(),
+  non_subscriptions: z.record(z.string(), z.array(Purchase)).optional(),
+});
+export type Subscriber = z.infer<typeof Subscriber>;
 
 export interface EntitlementState {
   isPro: boolean;
@@ -60,8 +66,9 @@ async function callRevenueCat(method: "GET" | "DELETE", userId: string): Promise
 export async function fetchEntitlement(userId: string): Promise<EntitlementState> {
   const res = await callRevenueCat("GET", userId);
   if (!res.ok) throw Object.assign(new Error("RevenueCat request failed"), { code: `revenuecat_${res.status}` });
-  const { subscriber } = (await res.json()) as { subscriber: Subscriber };
-  return readEntitlement(subscriber, Date.now(), process.env.REVENUECAT_ALLOW_TEST_STORE === "true");
+  const body = z.object({ subscriber: Subscriber }).safeParse(await res.json());
+  if (!body.success) throw Object.assign(new Error("Unexpected RevenueCat reply"), { code: "revenuecat_shape" });
+  return readEntitlement(body.data.subscriber, Date.now(), process.env.REVENUECAT_ALLOW_TEST_STORE === "true");
 }
 
 export async function deleteCustomer(userId: string): Promise<void> {

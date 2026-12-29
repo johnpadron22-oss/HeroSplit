@@ -1,4 +1,3 @@
-import { inIosApp } from "@/lib/iosApp";
 import { inPlayApp } from "@/lib/playApp";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +8,7 @@ import { MagicLinkModal } from "@/components/MagicLinkModal";
 import { cn } from "@/lib/utils";
 import { EmblemPanel } from "@/components/CharacterEmblem";
 import { HeroSplitWordmark } from "@/components/HeroSplitWordmark";
+import { inIosApp } from "@/lib/iosApp";
 
 // The website's Stripe prices must not appear inside either store app.
 const hidePrices = inPlayApp || inIosApp;
