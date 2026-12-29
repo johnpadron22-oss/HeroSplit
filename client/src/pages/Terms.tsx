@@ -1,3 +1,4 @@
+import { PRICING } from "@/lib/pricing";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
 
@@ -43,7 +44,7 @@ export default function Terms() {
             <strong>Free plan:</strong> Access to four Comics Hero workout programs (Night Acrobat, Agile Climber, Night Detective, and Solar Sentinel), XP progression, streaks, and loot drops at no charge.
           </p>
           <p>
-            <strong>Pro plan:</strong> Adds Villain Tier workouts, 10 Anime Arc programs, Nemesis Series (Push/Pull/Legs + Hypertrophy), and full workout history with sets and weights. Pro is billed monthly ($4.99/month) or annually ($39.99/year), charged via Stripe.
+            <strong>Pro plan:</strong> Adds Villain Tier workouts, 10 Anime Arc programs, Nemesis Series (Push/Pull/Legs + Hypertrophy), and full workout history with sets and weights. Pro is billed monthly ({PRICING.monthly}/month) or annually ({PRICING.annual}/year), charged via Stripe.
           </p>
           <p>
             Subscriptions auto-renew at the end of each billing period. You may cancel at any time through the billing portal; cancellation takes effect at the end of the current paid period and you will retain Pro access until then. We do not offer refunds for partial billing periods except where required by law.

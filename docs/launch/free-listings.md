@@ -30,7 +30,7 @@ HeroSplit is a fitness RPG for people who want their workouts to feel like level
 • Agile Climber — Upper/Lower athletic split, 4 days/week
 • Solar Sentinel — Push/Pull/Lower hypertrophy, 4–5 days/week
 
-Pro plan ($4.99/month or $39.99/year) unlocks:
+Pro plan ($5.99/month or $34.99/year) unlocks:
 • 6 Villain Tier programs (high-intensity, high-volume)
 • 10 Anime Arc programs
 • Nemesis Series (Push/Pull/Legs for advanced hypertrophy)
@@ -63,7 +63,7 @@ The fitness RPG — 40 hero-themed workout programs with XP, streaks, and loot d
 ```
 HeroSplit turns your fitness routine into a progression system. Complete workouts to earn XP, rank up from F to SSS, maintain daily streaks, and receive loot drops after every session.
 
-4 complete workout programs are free with no credit card required. Pro unlocks 36 more programs for $4.99/month or $39.99/year.
+4 complete workout programs are free with no credit card required. Pro unlocks 36 more programs for $5.99/month or $34.99/year.
 
 Key features:
 - Personalized 60-second onboarding quiz
@@ -104,7 +104,7 @@ HeroSplit is the fitness RPG I always wanted but couldn't find.
 
 After every workout you earn XP, advance your rank (F → SSS), and receive a loot drop. Miss a day? Your streak resets.
 
-Pro ($4.99/mo or $39.99/yr) unlocks 36 more programs including Villain Tier and the Nemesis Push/Pull/Legs series.
+Pro ($5.99/mo or $34.99/yr) unlocks 36 more programs including Villain Tier and the Nemesis Push/Pull/Legs series.
 
 Built as a PWA — no app store needed. Works on any phone.
 ```

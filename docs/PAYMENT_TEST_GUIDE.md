@@ -27,7 +27,7 @@ This checklist walks through end-to-end payment testing in **production**
 
 ---
 
-## Step 2 — Test Monthly Subscription ($4.99)
+## Step 2 — Test Monthly Subscription ($5.99)
 
 1. Open the app at your production URL (e.g. `https://herosplit.vercel.app`)
 2. Sign in with your Google account
@@ -35,7 +35,7 @@ This checklist walks through end-to-end payment testing in **production**
 4. You should be redirected to Stripe Checkout — verify:
    - [ ] HTTPS padlock visible
    - [ ] Product name shows "HeroSplit Pro" (monthly)
-   - [ ] Price shows $4.99/month
+   - [ ] Price shows $5.99/month
 5. Enter real card details and complete the checkout
 6. [ ] Redirected back to app with `?checkout=success` in URL
 7. [ ] Pro badge / Pro features unlock immediately in the app
@@ -53,11 +53,11 @@ This checklist walks through end-to-end payment testing in **production**
 
 ---
 
-## Step 3 — Test Annual Subscription ($39.99)
+## Step 3 — Test Annual Subscription ($34.99)
 
 1. Create a second test account (different Google account), or cancel Step 2 subscription first
 2. Repeat Step 2 for the **annual** plan
-3. [ ] Price shows $39.99/year in Stripe Checkout
+3. [ ] Price shows $34.99/year in Stripe Checkout
 4. [ ] `checkout.session.completed` webhook received with `200 OK`
 5. [ ] `userSubscriptions` row has `plan: "annual"`
 
@@ -82,9 +82,9 @@ This checklist walks through end-to-end payment testing in **production**
 
 ## Step 5 — Verify Money Hits Bank Account
 
-1. In Stripe Dashboard → **Payments**, find the $4.99 charge
+1. In Stripe Dashboard → **Payments**, find the $5.99 charge
 2. [ ] Payment status: **Succeeded**
-3. [ ] Amount: $4.99 (minus Stripe fee ~2.9% + 30¢ = net ~$4.55)
+3. [ ] Amount: $5.99 (minus Stripe fee ~2.9% + 30¢ = net ~$5.52)
 4. Go to **Payouts** tab
 5. [ ] A pending payout is scheduled for your linked bank account
 6. Wait 1–2 business days for the payout to settle

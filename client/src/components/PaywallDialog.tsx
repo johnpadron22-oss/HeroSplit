@@ -1,3 +1,4 @@
+import { PRICING } from "@/lib/pricing";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -138,8 +139,8 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
                 </div>
               </div>
               <div className="text-sm font-bold mt-1" style={{ color: "#f5f0e8" }}>Annual</div>
-              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>$39.99</div>
-              <div className="text-[10px]" style={{ color: "#a8a09a" }}>per year · $3.33/mo</div>
+              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>{PRICING.annual}</div>
+              <div className="text-[10px]" style={{ color: "#a8a09a" }}>per year · {PRICING.annualPerMonth}/mo</div>
             </button>
 
             {/* Monthly */}
@@ -152,7 +153,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
               }}
             >
               <div className="text-sm font-bold" style={{ color: "#f5f0e8" }}>Monthly</div>
-              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>$4.99</div>
+              <div className="text-2xl font-poster font-extrabold tabular-nums" style={{ color: "#f5f0e8" }}>{PRICING.monthly}</div>
               <div className="text-[10px]" style={{ color: "#a8a09a" }}>per month</div>
             </button>
           </div>
@@ -166,11 +167,11 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
               <Check className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "#6ee7b7" }} />
               <span>
                 <strong style={{ color: "#f5f0e8" }}>
-                  {selected === "annual" ? "Charged $39.99 today" : "Charged $4.99 today"}
+                  {`Charged ${selected === "annual" ? PRICING.annual : PRICING.monthly} today`}
                 </strong>
                 {selected === "annual"
-                  ? " · renews yearly at $39.99"
-                  : " · renews monthly at $4.99"}
+                  ? ` · renews yearly at ${PRICING.annual}`
+                  : ` · renews monthly at ${PRICING.monthly}`}
               </span>
             </div>
             <div className="flex items-start gap-2 text-xs" style={{ color: "#c8bfb0" }}>
@@ -194,7 +195,7 @@ export function PaywallDialog({ open, onOpenChange }: PaywallDialogProps) {
             {isPending ? (
               <Loader2 className="w-4 h-4 animate-spin mr-2" />
             ) : (
-              selected === "annual" ? "Get Pro — $39.99/yr" : "Get Pro — $4.99/mo"
+              selected === "annual" ? `Get Pro — ${PRICING.annual}/yr` : `Get Pro — ${PRICING.monthly}/mo`
             )}
           </Button>
 
