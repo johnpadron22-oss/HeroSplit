@@ -11,7 +11,7 @@ A dark, comic-book themed workout app. People pick a character-inspired training
 - **Business model:** free to start, paid Pro.
   - **FREE 4:** Night Acrobat, Night Detective, Agile Climber, Solar Sentinel. Always free, fully usable.
   - **Pro:** everything else (Villain Arc, Anime Arc, Nemesis Series; 36 of 40 programs), plus full history with sets and weights.
-  - **Price:** $4.99/month or $39.99/year, auto-renewing, cancel any time. Exact charge, renewal and cancellation terms are always shown before checkout.
+  - **Price:** $5.99/month or $34.99/year, auto-renewing, cancel any time. Exact charge, renewal and cancellation terms are always shown before checkout.
 
 ## What HeroSplit is NOT
 

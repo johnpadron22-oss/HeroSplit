@@ -42,7 +42,7 @@ App-safe names ONLY. No franchise names. No original character names.
 ### Script 5 — Villain Paywall Hook
 **Hook:** "What your free workout app doesn't tell you about villain programs"
 **Setup:** Show free tier → Pro reveal animation
-**Payoff:** "36 elite programs on HeroSplit Pro. $4.99/month or $39.99/year."
+**Payoff:** "36 elite programs on HeroSplit Pro. $5.99/month or $34.99/year."
 **CTA:** "Link in bio → Upgrade"
 
 ---
@@ -75,7 +75,7 @@ App-safe names ONLY. No franchise names. No original character names.
 **Hook:** "The villain-path programs they don't want beginners to find"
 **Setup:** Show locked villain programs → unlock animation with Pro
 **Payoff:** "Villain Tier — 6 elite programs. HeroSplit Pro."
-**CTA:** "Link in bio → $4.99/month"
+**CTA:** "Link in bio → $5.99/month"
 
 ---
 
@@ -99,7 +99,7 @@ App-safe names ONLY. No franchise names. No original character names.
 **Hook:** "10 Anime Arc training programs dropped — and they're unhinged (in a good way)"
 **Setup:** Scroll through anime arc program list → open one → show structure
 **Payoff:** "Anime Arc series on HeroSplit Pro. If you know, you know."
-**CTA:** "Link in bio → $39.99/year"
+**CTA:** "Link in bio → $34.99/year"
 
 ---
 
@@ -112,7 +112,7 @@ App-safe names ONLY. No franchise names. No original character names.
 ---
 
 ### Script 14 — Best Paid Split Hook
-**Hook:** "The Push/Pull/Legs program I'd pay $100 for — it's $39.99/year"
+**Hook:** "The Push/Pull/Legs program I'd pay $100 for — it's $34.99/year"
 **Setup:** Walk through Iron Sovereign Week 1: volume, frequency, exercise selection
 **Payoff:** "Iron Sovereign — Nemesis Series. HeroSplit Pro."
 **CTA:** "Link in bio → Upgrade"
@@ -122,7 +122,7 @@ App-safe names ONLY. No franchise names. No original character names.
 ## Comment Reply Templates
 
 ### "Is this free?"
-> "Yes! 4 complete programs are free — no credit card, no trial. Night Acrobat, Agile Climber, Solar Sentinel, and Night Detective are all free forever. Pro unlocks 36 more programs for $4.99/mo or $39.99/yr."
+> "Yes! 4 complete programs are free — no credit card, no trial. Night Acrobat, Agile Climber, Solar Sentinel, and Night Detective are all free forever. Pro unlocks 36 more programs for $5.99/mo or $34.99/yr."
 
 ### "What equipment do I need?"
 > "Night Acrobat is 100% bodyweight — no equipment at all. Agile Climber needs dumbbells. Solar Sentinel is gym-based (barbells/cables). There's a quiz in the app that recommends the right one for your setup."
@@ -146,7 +146,7 @@ App-safe names ONLY. No franchise names. No original character names.
 > "Your workout data stays on our servers (Supabase, based in the US). We don't sell your data, don't track you with ads, and you can delete your account at any time from the app settings. Full policy at hero-split.vercel.app/privacy"
 
 ### "How much does Pro cost?"
-> "Monthly: $4.99/month. Annual: $39.99/year (save 33%). You can try the free programs first — no card needed. Upgrade from inside the app anytime."
+> "Monthly: $5.99/month. Annual: $34.99/year (save 51%). You can try the free programs first — no card needed. Upgrade from inside the app anytime."
 
 ### "What's the difference between Hero and Villain programs?"
 > "Hero programs are structured, evidence-based training plans (strength, hypertrophy, athletic performance). Villain programs are higher intensity, higher volume, and built for people who want to push limits. All villain programs are Pro only."

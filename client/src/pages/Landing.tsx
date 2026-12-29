@@ -1,3 +1,4 @@
+import { PRICING } from "@/lib/pricing";
 import { inPlayApp } from "@/lib/playApp";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -514,7 +515,7 @@ export default function Landing() {
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {plan === "annual" ? "Annual (save 33%)" : "Monthly"}
+                  {plan === "annual" ? `Annual (save ${PRICING.annualSavings})` : "Monthly"}
                 </button>
               ))}
             </div>
@@ -566,10 +567,10 @@ export default function Landing() {
                   )}
                 </div>
                 <div className="text-6xl font-poster font-extrabold mb-1 tabular-nums">
-                  {billingPlan === "annual" ? "$39.99" : "$4.99"}
+                  {billingPlan === "annual" ? PRICING.annual : PRICING.monthly}
                 </div>
                 <div className="text-sm text-muted-foreground mb-6">
-                  {billingPlan === "annual" ? "per year · $3.33/mo" : "per month"}
+                  {billingPlan === "annual" ? `per year · ${PRICING.annualPerMonth}/mo` : "per month"}
                 </div>
                 <Button
                   size="lg"

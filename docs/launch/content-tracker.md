@@ -17,7 +17,7 @@ Track every video from creation to impact. Update after posting.
 | 11 | | TikTok | Results | "30 days of Night Acrobat — here's what changed" | | | | |
 | 12 | | Reels | Anime Arc | "10 Anime Arc training programs dropped — unhinged" | | | | |
 | 13 | | TikTok | Free vs Pro | "What you actually get free vs paid (honest)" | | | | |
-| 14 | | Reels | Best Paid | "The PPL program I'd pay $100 for — it's $39.99/yr" | | | | |
+| 14 | | Reels | Best Paid | "The PPL program I'd pay $100 for — it's $34.99/yr" | | | | |
 
 ---
 

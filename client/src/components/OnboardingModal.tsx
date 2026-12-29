@@ -1,3 +1,4 @@
+import { PRICING } from "@/lib/pricing";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -514,15 +515,15 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
               <div className="grid grid-cols-2 gap-2">
                 <ProPlanCard
                   label="Annual"
-                  price="$39.99"
-                  sub="per year · save 33%"
+                  price={PRICING.annual}
+                  sub={`per year · save ${PRICING.annualSavings}`}
                   badge="BEST VALUE"
                   onSelect={() => { if (experience) saveAndFinish(experience).then(() => upgrade("annual")); }}
                   isPending={upgradePending}
                 />
                 <ProPlanCard
                   label="Monthly"
-                  price="$4.99"
+                  price={PRICING.monthly}
                   sub="per month"
                   onSelect={() => { if (experience) saveAndFinish(experience).then(() => upgrade("monthly")); }}
                   isPending={upgradePending}
