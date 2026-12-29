@@ -50,7 +50,7 @@ Apple and usually Google require in-app purchase for digital subscriptions bough
 Needs the owner's Mac (Xcode) and Android Studio, plus Apple Developer ($99/yr) and Google Play ($25) accounts.
 1. App icon and splash from `branding/` into the iOS and Android projects.
 2. `npm run mobile:build`; run on a real iPhone and Android phone.
-3. Sign-in inside the app: magic link and Google return to the app (deep links / universal links).
+3. Sign-in inside the app: magic link and Google return to the app (deep links / universal links). iPhone: built 2026-12-29 with Sign in with Apple; still to do: Supabase and Apple setup and a real-device test (`docs/REVENUECAT.md` section 6).
 4. Store listings (copy in `docs/aso-seo.md`), screenshots, privacy labels.
 5. TestFlight + Play internal testing with the beta group.
 6. Submit for review only after the owner says yes.

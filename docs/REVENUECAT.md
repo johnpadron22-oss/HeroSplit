@@ -55,8 +55,22 @@ A release build with a `test_` key crashes on purpose.
 - `test_` key: the paywall, products and purchase screens. Production will not unlock Pro for these; the app says "Purchase received".
 - `appl_` key with an Apple sandbox account: monthly, yearly and lifetime each unlock Pro; cancel; expiry; restore after reinstalling; Customer Center.
 
+## 6. Sign-in inside the iPhone app
+Google and Apple open in a Safari sheet, then return through `com.herosplit.app://auth`. Email links return the same way.
+
+1. **Supabase** → Authentication → URL Configuration → Redirect URLs: add `com.herosplit.app://auth`. Without it, sign-in ends on the website instead of in the app.
+2. **Apple Developer** → Identifiers:
+   - turn on Sign in with Apple for the App ID `com.herosplit.app`
+   - create a Services ID (for example `com.herosplit.app.signin`) with return URL `https://<project>.supabase.co/auth/v1/callback`
+   - create a Sign in with Apple key (`.p8`; it downloads once, keep it safe and out of the repo)
+3. **Supabase** → Authentication → Providers → Apple: enter the Services ID and the client secret generated from that key.
+4. **Every 6 months:** Apple's client secret expires. Set a reminder, or Apple sign-in stops working.
+
+Test on a real iPhone: Google, Apple, an email link, an expired email link, and a new sign-up with the quiz finished.
+
 ## Known gaps before App Store review
-- Email-link and Google sign-in do not return to the app yet (PLAN Step 4.3), and buying needs a signed-in user.
-- Apple usually requires Sign in with Apple when Google sign-in is offered (guideline 4.8).
+- Sign-in returns to the app only after the setup in section 6, and is not tested on a real iPhone yet.
+- Deleting an account does not revoke its Sign in with Apple token, which Apple asks for.
+- Someone who used Apple's Hide My Email on the iPhone cannot reach that account on the website until Apple sign-in is offered there too.
 - Terms and Privacy mention only Stripe; they need App Store billing and RevenueCat.
 - Buying lifetime does not cancel an existing Apple subscription; the customer has to cancel it.

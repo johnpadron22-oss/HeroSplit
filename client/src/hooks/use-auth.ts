@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import { inIosApp, IOS_SIGN_IN_URL } from "@/lib/iosApp";
 import type { User } from "@supabase/supabase-js";
+
+// The iPhone app has no web address to come back to, so it uses its own link.
+const returnUrl = (path: string) => (inIosApp ? IOS_SIGN_IN_URL : `${window.location.origin}${path}`);
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -27,17 +31,19 @@ export function useAuth() {
   const sendMagicLink = async (email: string, redirectPath = "/landing"): Promise<{ error?: string }> => {
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${window.location.origin}${redirectPath}` },
+      options: { emailRedirectTo: returnUrl(redirectPath) },
     });
     return error ? { error: error.message } : {};
   };
 
-  const signInWithGoogle = async (redirectPath: string): Promise<{ error?: string }> => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}${redirectPath}` },
+  const signInWith = (provider: "google" | "apple") => async (redirectPath: string): Promise<{ error?: string }> => {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: returnUrl(redirectPath), skipBrowserRedirect: inIosApp },
     });
-    return error ? { error: error.message } : {};
+    if (error) return { error: error.message };
+    if (inIosApp && data.url) await (await import("@/lib/nativeAuth")).openSignInPage(data.url);
+    return {};
   };
 
   const logout = () => supabase.auth.signOut();
@@ -47,7 +53,8 @@ export function useAuth() {
     isLoading,
     isAuthenticated: !!user,
     sendMagicLink,
-    signInWithGoogle,
+    signInWithGoogle: signInWith("google"),
+    signInWithApple: signInWith("apple"),
     logout,
     isLoggingOut: false,
   };

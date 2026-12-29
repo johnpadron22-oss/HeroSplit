@@ -12,6 +12,7 @@ import { QUIZ_STEPS, TOTAL_QUIZ_STEPS } from '@/features/onboarding/steps.config
 import { generatePlan } from '@/features/onboarding/planGenerator';
 import { OnboardingScreen } from '@/features/onboarding/OnboardingScreen';
 import { MagicLinkModal } from '@/components/MagicLinkModal';
+import { AppleSignInButton } from '@/components/AppleSignInButton';
 import type { PlanResult, Day } from '@/features/onboarding/types';
 
 type Screen = 'welcome' | 'quiz' | 'building' | 'reveal' | 'account' | 'handoff';
@@ -31,7 +32,7 @@ const BUILD_ITEMS = [
 
 export default function Onboarding() {
   const [, navigate] = useLocation();
-  const { user, isLoading: authLoading, signInWithGoogle } = useAuth();
+  const { user, isLoading: authLoading, signInWithGoogle, signInWithApple } = useAuth();
   const { data: progress, isLoading: progressLoading } = useUserProgress();
   const queryClient = useQueryClient();
   const { answers, setAnswer, reset } = useOnboardingStore();
@@ -434,6 +435,7 @@ export default function Onboarding() {
               </div>
 
               <div className="space-y-4 pb-safe">
+                <AppleSignInButton onClick={() => void signInWithApple('/onboarding')} className="h-14 rounded-2xl" />
                 <button
                   type="button"
                   onClick={handleGoogleSignIn}
